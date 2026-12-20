@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WxGlance: live weather wallpaper for Windows</title>
+<meta name="claude:search" content="Landing page for WxGlance, a Windows 11 app that makes your wallpaper follow the real weather outside. Navy and sky blue website with a demo monitor you can switch between clear, rain, snow and night, a features list, screenshot slots, a privacy summary and a download section.">
+<meta name="description" content="WxGlance makes any wallpaper you love react to the real weather outside. Rain, snow, clouds, fog and stars appear when they are really happening where you are. For Windows 11.">
+<meta property="og:title" content="WxGlance: your wallpaper, live with the real sky">
+<meta property="og:description" content="Any wallpaper you love, with the weather it's really having. Live rain, snow, clouds, fog and stars for Windows 11.">
+<meta property="og:image" content="assets/icon-256.png">
+<meta name="theme-color" content="#14203A">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="WxGlance home"><img src="assets/lockup-dark.svg" alt="WxGlance" width="160" height="36"></a>
+    <nav aria-label="Main">
+      <a class="hide-s" href="#features">Features</a>
+      <a class="hide-s" href="#screenshots">Screenshots</a>
+      <a href="privacy.html">Privacy</a>
+      <a class="btn sun" href="#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Your wallpaper, live with the real sky.</h1>
+      <p class="lead">WxGlance makes any wallpaper you love react to the weather outside. Rain, snow, clouds, fog and stars appear when they are really happening where you are, and your desktop dims at your actual sunset.</p>
+      <div class="ctas">
+        <a class="btn sun" href="#download">Download for Windows 11</a>
+        <a class="btn ghost" href="#features">See what it does</a>
+      </div>
+      <p class="fine">No account. No API key. Light on your PC.</p>
+    </div>
+
+    <div class="monitor">
+      <div class="screen" id="screen" data-wx="clear" role="img" aria-label="A desktop wallpaper of hills and a lake, showing the current weather">
+        <svg class="scene" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="gDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f8ff7"/><stop offset=".7" stop-color="#a9cbff"/><stop offset="1" stop-color="#ffe2a8"/></linearGradient>
+            <linearGradient id="gRain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4c5a74"/><stop offset="1" stop-color="#8d9ab0"/></linearGradient>
+            <linearGradient id="gSnow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa9c2"/><stop offset="1" stop-color="#dfe6f2"/></linearGradient>
+            <linearGradient id="gNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1330"/><stop offset=".75" stop-color="#24346a"/><stop offset="1" stop-color="#5a4f7e"/></linearGradient>
+            <linearGradient id="gLake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d8fd6"/><stop offset="1" stop-color="#2c4f8a"/></linearGradient>
+          </defs>
+          <rect class="sky" data-for="clear" width="800" height="500" fill="url(#gDay)"/>
+          <rect class="sky" data-for="rain" width="800" height="500" fill="url(#gRain)" opacity="0"/>
+          <rect class="sky" data-for="snow" width="800" height="500" fill="url(#gSnow)" opacity="0"/>
+          <rect class="sky" data-for="night" width="800" height="500" fill="url(#gNight)" opacity="0"/>
+          <circle class="sky" data-for="clear" cx="610" cy="150" r="46" fill="#FFC44D"/>
+          <circle class="sky" data-for="clear" cx="610" cy="150" r="80" fill="#FFC44D" opacity=".18"/>
+          <circle class="sky" data-for="night" cx="170" cy="110" r="26" fill="#f3f0dc" opacity="0"/>
+          <path d="M0 300 L120 215 L210 270 L330 170 L450 260 L540 205 L660 280 L800 220 L800 500 L0 500Z" fill="#3d5a8c"/>
+          <path d="M330 170 L362 196 L346 194 L330 206 L314 192 L300 196Z" fill="#eef3ff"/>
+          <path d="M540 205 L566 226 L552 225 L540 233 L527 224 L516 226Z" fill="#eef3ff"/>
+          <path d="M0 340 Q160 290 300 330 T600 320 T800 330 L800 500 L0 500Z" fill="#2b4a43"/>
+          <rect x="0" y="370" width="800" height="130" fill="url(#gLake)"/>
+          <path d="M0 370 Q200 360 400 372 T800 368 L800 380 L0 380Z" fill="#1f3a35"/>
+          <g fill="#173029">
+            <path d="M80 372 l14 -52 l14 52z"/><path d="M104 372 l10 -38 l10 38z"/><path d="M640 372 l16 -60 l16 60z"/><path d="M668 372 l11 -42 l11 42z"/><path d="M700 372 l9 -32 l9 32z"/>
+          </g>
+          <g stroke="#ffffff" stroke-opacity=".25" stroke-width="2"><path d="M220 410 h90"/><path d="M420 430 h140"/><path d="M120 455 h70"/></g>
+        </svg>
+        <div class="fx clouds" aria-hidden="true">
+          <svg viewBox="0 0 1600 200" preserveAspectRatio="none">
+            <g fill="#e6ebf3" opacity=".85">
+              <ellipse cx="120" cy="80" rx="150" ry="50"/><ellipse cx="230" cy="60" rx="110" ry="55"/><ellipse cx="420" cy="90" rx="180" ry="45"/>
+              <ellipse cx="640" cy="70" rx="150" ry="55"/><ellipse cx="760" cy="95" rx="120" ry="40"/>
+              <ellipse cx="920" cy="80" rx="150" ry="50"/><ellipse cx="1030" cy="60" rx="110" ry="55"/><ellipse cx="1220" cy="90" rx="180" ry="45"/>
+              <ellipse cx="1440" cy="70" rx="150" ry="55"/><ellipse cx="1560" cy="95" rx="120" ry="40"/>
+            </g>
+          </svg>
+        </div>
+        <div class="fx dim" aria-hidden="true"></div>
+        <div class="fx stars" aria-hidden="true"></div>
+        <div class="fx rain" aria-hidden="true"></div>
+        <div class="fx snow" aria-hidden="true"></div>
+        <div class="chip" aria-live="polite"><b id="chipT">Clear</b><span id="chipD">Sun out, 4 km/h wind</span></div>
+      </div>
+      <div class="stand" aria-hidden="true"></div>
+      <div class="switch" role="group" aria-label="Try a weather">
+        <button type="button" data-wx="clear" aria-pressed="true">Clear</button>
+        <button type="button" data-wx="rain" aria-pressed="false">Rain</button>
+        <button type="button" data-wx="snow" aria-pressed="false">Snow</button>
+        <button type="button" data-wx="night" aria-pressed="false">Night</button>
+      </div>
+      <p class="switch-note">A sketch of the idea. In the app, the real weather where you are picks the scene.</p>
+    </div>
+  </div>
+</section>
+
+<section class="problem">
+  <div class="wrap">
+    <h2>Beautiful wallpaper. Wrong weather.</h2>
+    <div>
+      <p>It's sunny on your screen while a storm hits the window. You look up from a game or a deadline and it's already dark. The first snow of the year falls and you find out from your group chat.</p>
+      <p><strong>WxGlance keeps your desktop in step with the real sky, so one glance tells you what it's like outside right now.</strong></p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="features">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Any wallpaper you love. The weather it's really having.</h2>
+      <p>Bring the art you already have. WxGlance does the rest, and you can tune every part of it.</p>
+    </div>
+    <div class="features" id="featureList"></div>
+  </div>
+</section>
+
+<section class="band shots" id="screenshots">
+  <div class="wrap">
+    <div class="intro">
+      <h2>See it on a real desktop</h2>
+      <p>Screenshots from the app are on the way.</p>
+    </div>
+    <div class="rail" id="rail" tabindex="0" aria-label="Screenshots"></div>
+    <div class="rail-nav">
+      <button type="button" id="prev" aria-label="Previous screenshot">&#8592;</button>
+      <button type="button" id="next" aria-label="Next screenshot">&#8594;</button>
+    </div>
+  </div>
+</section>
+
+<section class="band private" id="privacy">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Private by default</h2>
+      <p>WxGlance needs to know roughly where you are to show your weather. That's all it needs, and it keeps the rest on your PC.</p>
+      <p><a class="more" href="privacy.html">Read the privacy policy</a></p>
+    </div>
+    <ul>
+      <li>No account, no ads and no tracking.</li>
+      <li>Your location comes from Windows' own location service or a place you search for, not an internet address lookup.</li>
+      <li>Settings, tags and logs stay in a folder on your PC.</li>
+      <li>Effects can't go online unless you allow them.</li>
+      <li>Diagnostics are only shared when you copy them, and they hide your name and folders.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band download" id="download">
+  <div class="wrap">
+    <div class="card">
+      <img src="assets/icon.svg" alt="" width="112" height="112">
+      <div>
+        <h2>Get WxGlance</h2>
+        <p>The first public version is almost ready. Downloads open here soon.</p>
+        <div class="req"><span>Windows 11</span><span>Internet connection for weather</span><span>Also installs as a screensaver</span></div>
+      </div>
+      <!-- When the download is live, put its address in href and change the text. -->
+      <a class="btn navy" id="dl" href="#download" aria-disabled="true">Coming soon</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <img src="assets/lockup-dark.svg" alt="WxGlance" width="134" height="30">
+      <p>Weather data from MET Norway and the Aviation Weather Center. Place search uses data &copy; OpenStreetMap contributors.</p>
+      <p>&copy; 2026 WxGlance</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#features">Features</a>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="#download">Download</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+{
+  const ico = p => '<svg viewBox="0 0 40 40" fill="none" stroke="#14203A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
+  const features = [
+    ["Any wallpaper, real weather", "Tag your photos, anime and animated art in the Library by weather, season and day or night. WxGlance picks the right one for the moment: rainy evening art on a rainy evening.",
+      '<rect x="5" y="8" width="30" height="22" rx="4"/><path d="M5 25l9-8 7 6 5-4 9 7"/><circle cx="27" cy="15" r="3" stroke="#FFC44D"/>'],
+    ["Live weather on top", "Rain, snow, clouds, fog, sun, stars, shooting stars, lightning and falling leaves, layered over your wallpaper and following the real numbers.",
+      '<path d="M12 22a7 7 0 1 1 2-13.7A9 9 0 0 1 31 14a5 5 0 0 1-1 9.9H12z"/><path d="M14 29l-2 5M21 29l-2 5M28 29l-2 5" stroke="#5B9DFF"/>'],
+    ["Follows the real sky", "Clouds thicken as cloud cover rises. Rain and snow drift with the real wind. Stars come out after your actual sunset, and the desktop dims through dusk.",
+      '<path d="M20 6v4M20 30v4M6 20h4M30 20h4M10 10l3 3M27 27l3 3M10 30l3-3M27 13l3-3"/><circle cx="20" cy="20" r="6" stroke="#FFC44D"/>'],
+    ["Accurate, not generic", "Forecasts from MET Norway plus live reports from your nearest airport, which catch the rain, fog and thunder a forecast can miss. Works worldwide.",
+      '<path d="M20 34s-11-9.5-11-18a11 11 0 0 1 22 0c0 8.5-11 18-11 18z"/><circle cx="20" cy="16" r="4" stroke="#5B9DFF"/>'],
+    ["Make it yours", "Every layer can follow the weather, stay on or turn off, each with its own settings. Import Lively web effects, or write your own with live weather data.",
+      '<path d="M8 12h16M30 12h2M8 28h4M18 28h14"/><circle cx="27" cy="12" r="3"/><circle cx="15" cy="28" r="3" stroke="#FFC44D"/>'],
+    ["Light on your PC", "Effects run on your graphics card with Sharp, Balanced and Light quality. It pauses for fullscreen games and apps, and can pause on battery too.",
+      '<rect x="6" y="9" width="28" height="18" rx="3"/><path d="M15 33h10M20 27v6"/><path d="M17 14v8M23 14v8" stroke="#5B9DFF"/>'],
+    ["Every screen, and a screensaver", "Play effects on all your monitors or stretch one sky across side-by-side screens. The same live scenes play as your screensaver when you step away.",
+      '<rect x="4" y="10" width="15" height="12" rx="2"/><rect x="21" y="10" width="15" height="12" rx="2"/><path d="M8 28h24" stroke="#FFC44D"/>'],
+    ["No account, no key", "Set your place once with Windows location or a city search. No sign-up and no weather API key to paste in.",
+      '<rect x="9" y="17" width="22" height="16" rx="3"/><path d="M14 17v-4a6 6 0 0 1 12 0" stroke="#5B9DFF"/><path d="M20 23v4"/>'],
+    ["Set it once. Then just glance.", "WxGlance starts with Windows if you like, checks the weather on its own, and stays out of the way.",
+      '<circle cx="20" cy="20" r="13"/><path d="M20 12v8l5 4" stroke="#FFC44D"/>']
+  ];
+  document.getElementById("featureList").innerHTML = features.map(([t, d, p]) =>
+    '<div class="feature">' + ico(p) + '<h3>' + t + '</h3><p>' + d + '</p></div>').join("");
+
+  const shots = [
+    ["It's raining outside. Now it's raining on your desktop.", "An illustrated wallpaper with live rain and darker clouds over it"],
+    ["Your art, the real sky.", "The same wallpaper on a clear day, a cloudy day and a snowy day"],
+    ["Night falls when it really does.", "A dimmed desktop at dusk with stars and a shooting star"],
+    ["The right wallpaper for every kind of day.", "The Library with weather, season and time-of-day tags"],
+    ["Bring your own effects.", "The Effects page with a Lively web effect and its sliders"],
+    ["Pauses for games. Light on your PC.", "Display settings with the Effects quality choice"]
+  ];
+  const rail = document.getElementById("rail");
+  rail.innerHTML = shots.map(([cap, shot], i) =>
+    '<figure class="shot" style="margin:0"><div class="ph"><div><span>Screenshot ' + (i + 1) + ' coming soon</span>' + shot + '</div></div><h3>' + cap + '</h3></figure>').join("");
+  const step = d => { const w = rail.querySelector(".shot").offsetWidth + 20; rail.scrollBy({ left: d * w, behavior: "smooth" }); };
+  document.getElementById("prev").addEventListener("click", () => step(-1));
+  document.getElementById("next").addEventListener("click", () => step(1));
+  rail.addEventListener("keydown", e => { if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); } if (e.key === "ArrowRight") { e.preventDefault(); step(1); } });
+
+  const screen = document.getElementById("screen");
+  const chip = {
+    clear: ["Clear", "Sun out, 4 km/h wind"],
+    rain: ["Rain", "Overcast, 2.5 mm an hour"],
+    snow: ["Snow", "Light snow, clouds at 90%"],
+    night: ["Night", "Dimmed after sunset, stars out"]
+  };
+  const show = wx => {
+    screen.dataset.wx = wx;
+    screen.querySelectorAll(".sky").forEach(el => el.style.opacity = el.dataset.for === wx ? (el.getAttribute("r") === "80" ? ".18" : "1") : "0");
+    document.getElementById("chipT").textContent = chip[wx][0];
+    document.getElementById("chipD").textContent = chip[wx][1];
+    document.querySelectorAll(".switch button").forEach(b => b.setAttribute("aria-pressed", b.dataset.wx === wx));
+  };
+  document.querySelectorAll(".switch button").forEach(b => b.addEventListener("click", () => show(b.dataset.wx)));
+  document.getElementById("dl").addEventListener("click", e => { if (e.currentTarget.getAttribute("aria-disabled") === "true") e.preventDefault(); });
+}
+</script>
+</body>
+</html>
