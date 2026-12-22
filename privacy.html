@@ -25,7 +25,7 @@
 
 <main class="doc">
   <h1>Privacy policy</h1>
-  <p class="updated">Last updated 20 December 2026. Applies to WxGlance 0.4 and this website.</p>
+  <p class="updated">Last updated 22 December 2026. Applies to WxGlance 0.6 and this website.</p>
 
   <div class="summary">
     <p>The short version</p>
@@ -43,7 +43,7 @@
     <li><strong>Detect my location</strong> asks Windows' own location service (Settings &gt; Privacy &amp; security &gt; Location). It only runs when you press the button, and Windows can say no if location is off for desktop apps.</li>
     <li><strong>City search</strong> looks up the place you type. It only searches when you ask, never while you type.</li>
   </ul>
-  <p>WxGlance never guesses your location from your internet address. The place you pick is saved in WxGlance's settings on your PC.</p>
+  <p>WxGlance never guesses your location from your internet address. The place you pick is saved in WxGlance's settings on your PC. The moon's phase, position and rise and set times are worked out on your PC from that place, without asking any service.</p>
 
   <h2>What the app sends, and to whom</h2>
   <p>These are the only services the app talks to. Like any internet request, each one also sees your computer's internet (IP) address. The requests name the program as WxGlance; they carry no account, name or ID of yours.</p>
@@ -51,8 +51,9 @@
     <thead><tr><th>Service</th><th>What it gets</th><th>When</th></tr></thead>
     <tbody>
       <tr><td><a href="https://www.met.no/en/About-us/privacy">MET Norway</a> (Norwegian Meteorological Institute)</td><td>Your location's coordinates</td><td>Every 10 minutes or so while the app runs, for the forecast</td></tr>
-      <tr><td><a href="https://www.weather.gov/privacy">Aviation Weather Center</a> (US National Weather Service)</td><td>An area of roughly 80 km around you, or the airport code you chose</td><td>With each weather update, if airport reports are on (the default)</td></tr>
+      <tr><td><a href="https://www.weather.gov/privacy.php">Aviation Weather Center</a> (US National Weather Service)</td><td>An area of roughly 80 km around you, or the airport code you chose</td><td>With each weather update, if airport reports are on (the default)</td></tr>
       <tr><td><a href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap Nominatim</a> (OpenStreetMap Foundation)</td><td>The words you search for, or your detected coordinates to find the place's name</td><td>Only when you search or press Detect</td></tr>
+      <tr><td><a href="https://www.noaa.gov/privacy">NOAA Space Weather Prediction Center</a> (US National Oceanic and Atmospheric Administration)</td><td>Nothing about you or your location. It's one aurora forecast for the whole world, and WxGlance looks up your place in it on your PC.</td><td>On clear nights where an aurora could be seen, at most every 30 minutes. Not when Aurora is turned off or set to show on any clear night.</td></tr>
       <tr><td><a href="https://open-meteo.com/en/terms">Open-Meteo</a></td><td>Your location's coordinates</td><td>Only if you switch the weather source to Open-Meteo in Settings (off by default)</td></tr>
       <tr><td><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a></td><td>A request for the latest version number</td><td>When the app checks for updates. You can turn this off in Settings.</td></tr>
     </tbody>
