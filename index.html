@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WxGlance: live weather wallpaper for Windows</title>
-<meta name="claude:search" content="Landing page for WxGlance, a Windows 11 app that makes your wallpaper follow the real weather, moon and sky outside. Navy and sky blue website with a monitor showing real effects you can switch between rain, snow, leaves and fog, a before-and-after depth comparison, a features list, screenshot slots, a privacy summary and a download section.">
+<meta name="claude:search" content="Landing page for WxGlance, a Windows 11 app that makes your wallpaper follow the real weather, moon and sky outside. Navy and sky blue website with a monitor showing real effects you can switch between clear, rain, snow, leaves, fog and night, a before-and-after depth comparison, a features list, screenshot slots, a privacy summary and a download section.">
 <meta name="description" content="WxGlance makes any wallpaper you love react to the real weather outside. Rain, snow, clouds, fog and stars appear when they are really happening where you are. For Windows 11.">
 <meta property="og:title" content="WxGlance: your wallpaper, live with the real sky">
 <meta property="og:description" content="Any wallpaper you love, with the weather it's really having. Live rain, snow, clouds, fog and stars for Windows 11.">
@@ -42,19 +42,23 @@
     </div>
 
     <div class="monitor">
-      <div class="screen" id="screen" data-wx="rain" role="img" aria-label="A wallpaper with WxGlance's live weather effects">
-        <img class="shot-wx on" data-wx="rain" src="assets/depth/rain-after.webp" alt="" width="1600" height="900">
+      <div class="screen" id="screen" data-wx="clear" role="img" aria-label="A wallpaper with WxGlance's live weather effects">
+        <img class="shot-wx on" data-wx="clear" src="assets/depth/clear.webp" alt="" width="1600" height="900">
+        <img class="shot-wx" data-wx="rain" src="assets/depth/rain-after.webp" alt="" width="1600" height="900" loading="lazy">
         <img class="shot-wx" data-wx="snow" src="assets/depth/snow-after.webp" alt="" width="1600" height="900" loading="lazy">
         <img class="shot-wx" data-wx="leaves" src="assets/depth/leaves-after.webp" alt="" width="1600" height="900" loading="lazy">
         <img class="shot-wx" data-wx="fog" src="assets/depth/fog-after.webp" alt="" width="1600" height="900" loading="lazy">
-        <div class="chip" aria-live="polite"><b id="chipT">Rain</b><span id="chipD">Rain falls behind the people and lamps</span></div>
+        <img class="shot-wx" data-wx="night" src="assets/depth/night.webp" alt="" width="1600" height="900" loading="lazy">
+        <div class="chip" aria-live="polite"><b id="chipT">Clear</b><span id="chipD">The real sun, drawn over the sea</span></div>
       </div>
       <div class="stand" aria-hidden="true"></div>
       <div class="switch" role="group" aria-label="Try a weather">
-        <button type="button" data-wx="rain" aria-pressed="true">Rain</button>
+        <button type="button" data-wx="clear" aria-pressed="true">Clear</button>
+        <button type="button" data-wx="rain" aria-pressed="false">Rain</button>
         <button type="button" data-wx="snow" aria-pressed="false">Snow</button>
         <button type="button" data-wx="leaves" aria-pressed="false">Leaves</button>
         <button type="button" data-wx="fog" aria-pressed="false">Fog</button>
+        <button type="button" data-wx="night" aria-pressed="false">Night</button>
       </div>
       <p class="switch-note">WxGlance's own effects, on photos that come with the app.</p>
     </div>
@@ -211,7 +215,7 @@
 
 
   const depth = {
-    rain: ["Rain at three distances: faint far away, passing behind the people and lamps in the middle, with splashes only on the ground.", true],
+    rain: ["Heavy rain at three distances: faint far away, passing behind the people and lamps in the middle, with splashes only on the ground.", true],
     snow: ["Fine snow far away, flakes behind the castle, and a few big, soft ones up close.", true],
     leaves: ["Small, hazy leaves far off and big, soft ones drifting right past you.", true],
     fog: ["Far trees fade into the fog one after another, while the road up close stays clear.", true]
@@ -234,7 +238,7 @@
 
   const screen = document.getElementById("screen");
   const chip = {
-    clear: ["Clear", "The real sun, behind the hills"],
+    clear: ["Clear", "The real sun, drawn over the sea"],
     rain: ["Rain", "Rain falls behind the people and lamps"],
     snow: ["Snow", "Flakes near and far, behind the castle"],
     leaves: ["Leaves", "Autumn leaves at three distances"],
