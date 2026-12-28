@@ -120,14 +120,14 @@
       <button type="button" role="tab" data-k="fog" aria-selected="false">Fog</button>
     </div>
     <div class="compare" id="compare">
-      <img id="cmpAfter" src="assets/depth/rain-after.webp" alt="" width="1600" height="850">
-      <div class="before" id="cmpBeforeWrap"><img id="cmpBefore" alt="" width="1600" height="850"></div>
+      <img id="cmpAfter" src="assets/depth/rain-after.webp" alt="" width="1600" height="900">
+      <div class="before" id="cmpBeforeWrap"><img id="cmpBefore" alt="" width="1600" height="900"></div>
       <span class="tag l" id="tagL">Before</span><span class="tag r">With depth</span>
       <div class="handle" id="handle" aria-hidden="true"></div>
       <input type="range" id="cmpRange" min="0" max="100" value="50" aria-label="Drag to compare before and with depth">
     </div>
     <p class="cmp-cap" id="cmpCap"></p>
-    <p class="cmp-note">Shown on photos that come with WxGlance. Depth works on still pictures; videos and animated pictures show the effects as before.</p>
+    <p class="cmp-note">Drawn by WxGlance's own effects on photos that come with it. Depth works on still pictures; videos and animated pictures show the effects as before.</p>
   </div>
 </section>
 
@@ -247,7 +247,7 @@
 
 
   const depth = {
-    rain: ["Rain at three distances: faint far away, passing behind the people and lamps in the middle, with splashes only on the ground.", false],
+    rain: ["Rain at three distances: faint far away, passing behind the people and lamps in the middle, with splashes only on the ground.", true],
     snow: ["Fine snow far away, flakes behind the castle, and a few big, soft ones up close.", true],
     leaves: ["Small, hazy leaves far off and big, soft ones drifting right past you.", true],
     fog: ["Far trees fade into the fog one after another, while the road up close stays clear.", true]

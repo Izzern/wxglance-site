@@ -142,7 +142,7 @@ section.band { padding: clamp(56px, 8vw, 104px) 0; }
   background: transparent; color: var(--white); font: inherit; font-size: 15px; cursor: pointer;
 }
 .tabs button[aria-selected="true"] { background: var(--sun); border-color: var(--sun); color: var(--navy); font-weight: 650; }
-.compare { --x: 50%; position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 1600 / 850; background: #0a1120; }
+.compare { --x: 50%; position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 9; background: #0a1120; }
 .compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .compare .before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--x)) 0 0); }
 .compare .handle { position: absolute; top: 0; bottom: 0; left: var(--x); width: 3px; margin-left: -1.5px; background: var(--white); box-shadow: 0 0 10px rgba(0,0,0,.4); pointer-events: none; }
