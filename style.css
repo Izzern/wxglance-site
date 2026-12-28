@@ -133,6 +133,31 @@ section.band { padding: clamp(56px, 8vw, 104px) 0; }
 @media (max-width: 900px) { .features { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .features { grid-template-columns: minmax(0, 1fr); } }
 
+/* Depth before and after */
+.depth { background: var(--deep); color: var(--white); }
+.depth .intro p { color: #c9d6f2; }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.tabs button {
+  min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.25);
+  background: transparent; color: var(--white); font: inherit; font-size: 15px; cursor: pointer;
+}
+.tabs button[aria-selected="true"] { background: var(--sun); border-color: var(--sun); color: var(--navy); font-weight: 650; }
+.compare { --x: 50%; position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 1600 / 850; background: #0a1120; }
+.compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.compare .before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--x)) 0 0); }
+.compare .handle { position: absolute; top: 0; bottom: 0; left: var(--x); width: 3px; margin-left: -1.5px; background: var(--white); box-shadow: 0 0 10px rgba(0,0,0,.4); pointer-events: none; }
+.compare .handle::after {
+  content: "\2194"; position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%;
+  background: var(--white); color: var(--navy); display: grid; place-items: center; font-size: 22px; font-weight: 700;
+}
+.compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.compare input:focus-visible ~ .handle::after, .compare:has(input:focus-visible) .handle::after { outline: 3px solid var(--sun); }
+.compare .tag { position: absolute; top: 14px; padding: 6px 12px; border-radius: 8px; background: rgba(13,22,40,.75); font-size: 14px; font-weight: 600; pointer-events: none; }
+.compare .tag.l { left: 14px; } .compare .tag.r { right: 14px; color: var(--sun); }
+.compare.single .before, .compare.single .handle, .compare.single input, .compare.single .tag.l { display: none; }
+.cmp-cap { margin-top: 16px; font-size: 18px; }
+.cmp-note { margin-top: 8px; font-size: 14px; color: #9fb0d4; }
+
 /* Screenshots */
 .shots { background: var(--mist); }
 .rail { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; scrollbar-width: thin; }

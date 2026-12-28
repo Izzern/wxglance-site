@@ -25,14 +25,14 @@
 
 <main class="doc">
   <h1>Privacy policy</h1>
-  <p class="updated">Last updated 22 December 2026. Applies to WxGlance 0.6 and this website.</p>
+  <p class="updated">Last updated 28 December 2026. Applies to WxGlance 0.26 and this website.</p>
 
   <div class="summary">
     <p>The short version</p>
     <ul>
       <li>WxGlance has no accounts, no ads, no analytics and no tracking.</li>
       <li>To show your weather, it sends your approximate location to the weather and map services listed below. Nothing else about you is sent.</li>
-      <li>Your settings, wallpaper tags and logs stay on your PC.</li>
+      <li>Your pictures, settings, wallpaper tags and logs stay on your PC. Pictures are looked at only on your PC.</li>
       <li>We, the makers of WxGlance, don't receive any of your data.</li>
     </ul>
   </div>
@@ -55,26 +55,31 @@
       <tr><td><a href="https://osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap Nominatim</a> (OpenStreetMap Foundation)</td><td>The words you search for, or your detected coordinates to find the place's name</td><td>Only when you search or press Detect</td></tr>
       <tr><td><a href="https://www.noaa.gov/privacy">NOAA Space Weather Prediction Center</a> (US National Oceanic and Atmospheric Administration)</td><td>Nothing about you or your location. It's one aurora forecast for the whole world, and WxGlance looks up your place in it on your PC.</td><td>On clear nights where an aurora could be seen, at most every 30 minutes. Not when Aurora is turned off or set to show on any clear night.</td></tr>
       <tr><td><a href="https://open-meteo.com/en/terms">Open-Meteo</a></td><td>Your location's coordinates</td><td>Only if you switch the weather source to Open-Meteo in Settings (off by default)</td></tr>
-      <tr><td><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a></td><td>A request for the latest version number</td><td>When the app checks for updates. You can turn this off in Settings.</td></tr>
+      <tr><td><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a></td><td>A request for the latest version number</td><td>When the app checks for updates. You can turn this off in Settings. The Microsoft Store version has no update check of its own.</td></tr>
     </tbody>
   </table>
   <p>Each service handles requests under its own privacy policy, linked above.</p>
 
   <h2>What stays on your PC</h2>
   <ul>
-    <li>Settings, your chosen place, wallpaper tags, thumbnails and logs are kept in <code>%APPDATA%\WxGlance</code>. They are never uploaded.</li>
+    <li>Settings, your chosen place, wallpaper tags, thumbnails, depth masks and logs are kept in <code>%APPDATA%\WxGlance</code>. They are never uploaded.</li>
     <li>Your pictures and videos stay where they are. WxGlance reads them to show them and never sends them anywhere.</li>
+    <li>To place the weather in your pictures, WxGlance works out where the sky is and how far away everything is. This runs on your PC with models that come with the app. The masks it makes are kept with your settings.</li>
     <li>The app runs a small local server so its own pages can talk to it. It answers only on your PC (address 127.0.0.1) and only to the app's own pages.</li>
   </ul>
 
   <h2>Effects</h2>
   <p>Effects you add, including Lively web effects, are blocked from the internet unless you allow it in Settings. If you allow it, an effect could contact sites chosen by whoever made that effect, so only allow effects you trust.</p>
 
+  <h2>Sharing scenes</h2>
+  <p>You can share a picture, its tags and your effects as one file. WxGlance only makes that file when you ask, and it's up to you where it goes. Your location is never put in it, and details hidden in photos, such as where they were taken, are left out.</p>
+  <p>When you open a file someone shared with you, you see what is in it before anything is added. Effects from it start switched off, and stay offline and unable to see your pictures until you turn on Trust this effect. Pictures from it are kept in a WxGlance scenes folder in your Pictures folder.</p>
+
   <h2>Diagnostics</h2>
   <p>WxGlance never sends crash reports or diagnostics by itself. If you press Copy diagnostics to ask for help, the copied text has your Windows user name, home folder and wallpaper folder taken out, and your location left out. You decide where to paste it.</p>
 
   <h2>Deleting your data</h2>
-  <p>Uninstalling WxGlance puts your old wallpaper back and removes its start-up entry and screensaver. You can also delete the <code>%APPDATA%\WxGlance</code> folder to remove every setting, tag and log. Because we don't hold any of your data, there is nothing for us to delete on our side.</p>
+  <p>Uninstalling WxGlance puts your old wallpaper back and removes its start-up entry and screensaver. You can also delete the <code>%APPDATA%\WxGlance</code> folder to remove every setting, tag, mask and log. Because we don't hold any of your data, there is nothing for us to delete on our side.</p>
 
   <h2>This website</h2>
   <p>This site has no cookies, no analytics and no ads, and loads nothing from other sites. It is hosted on GitHub Pages, and GitHub may log visitors' IP addresses to keep the service secure, as its <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a> describes.</p>

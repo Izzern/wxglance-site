@@ -19,6 +19,7 @@
   <div class="wrap">
     <a class="brand" href="#top" aria-label="WxGlance home"><img src="assets/lockup-dark.svg" alt="WxGlance" width="160" height="36"></a>
     <nav aria-label="Main">
+      <a class="hide-s" href="#depth">Depth</a>
       <a class="hide-s" href="#features">Features</a>
       <a class="hide-s" href="#screenshots">Screenshots</a>
       <a href="privacy.html">Privacy</a>
@@ -32,7 +33,7 @@
   <div class="wrap">
     <div>
       <h1>Your wallpaper, live with the real sky.</h1>
-      <p class="lead">WxGlance makes any wallpaper you love react to the weather outside. Rain, snow, clouds, fog, stars and tonight's real moon appear when they are really there where you are, and your desktop dims at your actual sunset.</p>
+      <p class="lead">WxGlance makes any wallpaper you love react to the weather outside. Rain, snow, leaves and fog fall into the depth of your picture, and the sun, tonight's real moon and the stars move behind its hills and buildings, all following the sky where you are.</p>
       <div class="ctas">
         <a class="btn sun" href="#download">Download for Windows 11</a>
         <a class="btn ghost" href="#features">See what it does</a>
@@ -103,6 +104,30 @@
       <p>It's sunny on your screen while a storm hits the window. You look up from a game or a deadline and it's already dark. The first snow of the year falls and you find out from your group chat.</p>
       <p><strong>WxGlance keeps your desktop in step with the real sky, so one glance tells you what it's like outside right now.</strong></p>
     </div>
+  </div>
+</section>
+
+<section class="band depth" id="depth">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Weather that falls into the picture, not on top of it</h2>
+      <p>WxGlance works out how far away everything in your picture is, right on your PC. Rain, snow and leaves fall at three distances: fine and hazy far away, behind the people, trees and buildings in the middle, and a few big, soft ones right in front of you. Fog thickens with distance, so far hills fade first.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Weather">
+      <button type="button" role="tab" data-k="rain" aria-selected="true">Rain</button>
+      <button type="button" role="tab" data-k="snow" aria-selected="false">Snow</button>
+      <button type="button" role="tab" data-k="leaves" aria-selected="false">Leaves</button>
+      <button type="button" role="tab" data-k="fog" aria-selected="false">Fog</button>
+    </div>
+    <div class="compare" id="compare">
+      <img id="cmpAfter" src="assets/depth/rain-after.webp" alt="" width="1600" height="850">
+      <div class="before" id="cmpBeforeWrap"><img id="cmpBefore" alt="" width="1600" height="850"></div>
+      <span class="tag l" id="tagL">Before</span><span class="tag r">With depth</span>
+      <div class="handle" id="handle" aria-hidden="true"></div>
+      <input type="range" id="cmpRange" min="0" max="100" value="50" aria-label="Drag to compare before and with depth">
+    </div>
+    <p class="cmp-cap" id="cmpCap"></p>
+    <p class="cmp-note">Shown on photos that come with WxGlance. Depth works on still pictures; videos and animated pictures show the effects as before.</p>
   </div>
 </section>
 
@@ -182,24 +207,24 @@
 {
   const ico = p => '<svg viewBox="0 0 40 40" fill="none" stroke="#14203A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
   const features = [
-    ["Any wallpaper, real weather", "Tag your photos, anime and animated art in the Library by weather, season and day or night. WxGlance picks the right one for the moment: rainy evening art on a rainy evening.",
+    ["Any wallpaper, real weather", "Tag your photos, anime and animated art in the Library by weather, season and day or night, and WxGlance picks the right one for the moment. It comes with 36 tagged landscape and city photos, so it looks right from the first minute.",
       '<rect x="5" y="8" width="30" height="22" rx="4"/><path d="M5 25l9-8 7 6 5-4 9 7"/><circle cx="27" cy="15" r="3" stroke="#FFC44D"/>'],
-    ["Live weather on top", "Rain, snow, clouds, fog, sun, moon, stars, shooting stars, lightning and falling leaves, layered over your wallpaper and following the real numbers.",
-      '<path d="M12 22a7 7 0 1 1 2-13.7A9 9 0 0 1 31 14a5 5 0 0 1-1 9.9H12z"/><path d="M14 29l-2 5M21 29l-2 5M28 29l-2 5" stroke="#5B9DFF"/>'],
-    ["Dusk and dawn, on the minute", "At your real sunset the sun sinks behind the horizon and the stars come out across the sky. At dawn they fade as the sun comes up. Clouds thicken with the real cloud cover, and rain drifts with the real wind.",
-      '<path d="M20 6v4M20 30v4M6 20h4M30 20h4M10 10l3 3M27 27l3 3M10 30l3-3M27 13l3-3"/><circle cx="20" cy="20" r="6" stroke="#FFC44D"/>'],
-    ["Accurate, not generic", "Forecasts from MET Norway plus live reports from your nearest airport, which catch the rain, fog and thunder a forecast can miss. Works worldwide.",
-      '<path d="M20 34s-11-9.5-11-18a11 11 0 0 1 22 0c0 8.5-11 18-11 18z"/><circle cx="20" cy="16" r="4" stroke="#5B9DFF"/>'],
-    ["Make it yours", "Every layer can follow the weather, stay on or turn off, each with its own settings. Import Lively web effects, or write your own with live weather data.",
-      '<path d="M8 12h16M30 12h2M8 28h4M18 28h14"/><circle cx="27" cy="12" r="3"/><circle cx="15" cy="28" r="3" stroke="#FFC44D"/>'],
-    ["Light on your PC", "Effects run on your graphics card with Sharp, Balanced and Light quality. It pauses for fullscreen games and apps, and can pause on battery too.",
-      '<rect x="6" y="9" width="28" height="18" rx="3"/><path d="M15 33h10M20 27v6"/><path d="M17 14v8M23 14v8" stroke="#5B9DFF"/>'],
-    ["Every screen, and a screensaver", "Play effects on all your monitors or stretch one sky across side-by-side screens. The same live scenes play as your screensaver when you step away.",
-      '<rect x="4" y="10" width="15" height="12" rx="2"/><rect x="21" y="10" width="15" height="12" rx="2"/><path d="M8 28h24" stroke="#FFC44D"/>'],
+    ["The sky goes behind the land", "The sun, moon, stars, aurora and clouds pass behind the mountains, trees and buildings in your picture. WxGlance finds the sky by itself, and you can paint a correction.",
+      '<path d="M4 30l9-12 6 7 7-10 10 15z"/><circle cx="25" cy="10" r="4" stroke="#FFC44D"/>'],
+    ["Dusk and dawn, on the minute", "At your real sunset the sun sinks behind the horizon and the stars come out across the sky. At dawn they fade as the sun comes up. Clouds thicken with the real cloud cover.",
+      '<path d="M20 6v4M6 20h4M30 20h4M10 10l3 3M27 13l3-3"/><path d="M12 24a8 8 0 0 1 16 0" stroke="#FFC44D"/><path d="M5 28h30M10 33h20"/>'],
     ["The real moon", "Tonight's moon, in its real phase and at the angle you'd see it, rising and setting on time for where you are. Around sunrise and sunset, the sun and moon can share the sky.",
       '<path d="M25 7a13 13 0 1 0 8 21A11 11 0 0 1 25 7z" stroke="#FFC44D"/><circle cx="14" cy="22" r="1.5"/><circle cx="19" cy="15" r="1"/>'],
     ["Auroras, when they're really possible", "Slow curtains of green and purple light appear when NOAA's aurora forecast says one could be seen from where you are. That's rare away from the far north and south, so you can also show it on any clear night.",
-      '<path d="M5 30c4-10 6-18 10-18s3 12 7 12 4-14 8-14 4 10 5 20" stroke="#5B9DFF"/><path d="M4 34h32"/>']
+      '<path d="M5 30c4-10 6-18 10-18s3 12 7 12 4-14 8-14 4 10 5 20" stroke="#5B9DFF"/><path d="M4 34h32"/>'],
+    ["Accurate, and it shows its work", "Forecasts from MET Norway plus live reports from your nearest airport, worldwide. Rest the mouse on the tray icon to see the weather it's using and why this picture is on screen.",
+      '<path d="M20 34s-11-9.5-11-18a11 11 0 0 1 22 0c0 8.5-11 18-11 18z"/><circle cx="20" cy="16" r="4" stroke="#5B9DFF"/>'],
+    ["Make it yours, and share it", "Every layer can follow the weather, stay on or turn off. Import Lively web effects or write your own, and share a picture with its tags and effects in one file. In English, Chinese, Japanese, German and Spanish.",
+      '<path d="M8 12h16M30 12h2M8 28h4M18 28h14"/><circle cx="27" cy="12" r="3"/><circle cx="15" cy="28" r="3" stroke="#FFC44D"/>'],
+    ["Light on your PC", "Effects run on your graphics card with Sharp, Balanced and Light quality. When a game or video covers a screen, its effects freeze and use no processor time, and they can pause on battery too.",
+      '<rect x="6" y="9" width="28" height="18" rx="3"/><path d="M15 33h10M20 27v6"/><path d="M17 14v8M23 14v8" stroke="#5B9DFF"/>'],
+    ["Every screen, and a screensaver", "Play effects on all your monitors or stretch one sky across them. As a screensaver it shows your live weather, or a full day of every kind of weather in about five minutes.",
+      '<rect x="4" y="10" width="15" height="12" rx="2"/><rect x="21" y="10" width="15" height="12" rx="2"/><path d="M8 28h24" stroke="#FFC44D"/>']
   ];
   document.getElementById("featureList").innerHTML = features.map(([t, d, p]) =>
     '<div class="feature">' + ico(p) + '<h3>' + t + '</h3><p>' + d + '</p></div>').join("");
@@ -219,6 +244,29 @@
   document.getElementById("prev").addEventListener("click", () => step(-1));
   document.getElementById("next").addEventListener("click", () => step(1));
   rail.addEventListener("keydown", e => { if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); } if (e.key === "ArrowRight") { e.preventDefault(); step(1); } });
+
+
+  const depth = {
+    rain: ["Rain at three distances: faint far away, passing behind the people and lamps in the middle, with splashes only on the ground.", false],
+    snow: ["Fine snow far away, flakes behind the castle, and a few big, soft ones up close.", true],
+    leaves: ["Small, hazy leaves far off and big, soft ones drifting right past you.", true],
+    fog: ["Far trees fade into the fog one after another, while the road up close stays clear.", true]
+  };
+  const cmp = document.getElementById("compare"), rng = document.getElementById("cmpRange");
+  const setPos = v => cmp.style.setProperty("--x", v + "%");
+  rng.addEventListener("input", () => setPos(rng.value));
+  const pick = k => {
+    const [cap, has] = depth[k];
+    document.getElementById("cmpAfter").src = "assets/depth/" + k + "-after.webp";
+    const bi = document.getElementById("cmpBefore");
+    if (has) bi.src = "assets/depth/" + k + "-before.webp"; else bi.removeAttribute("src");
+    cmp.classList.toggle("single", !has);
+    document.getElementById("cmpCap").textContent = cap;
+    document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.k === k));
+    rng.value = 50; setPos(50);
+  };
+  document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => pick(b.dataset.k)));
+  pick("rain");
 
   const screen = document.getElementById("screen");
   const chip = {
