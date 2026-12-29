@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WxGlance: live weather wallpaper for Windows</title>
-<meta name="claude:search" content="Landing page for WxGlance, a Windows 11 app that makes your wallpaper follow the real weather, moon and sky outside. Navy and sky blue website with a monitor showing real effects you can switch between clear, rain, snow, leaves, fog and night, a before-and-after depth comparison, a features list, screenshot slots, a privacy summary and a download section.">
+<meta name="claude:search" content="Landing page for WxGlance, a Windows 11 app that makes your wallpaper follow the real weather, moon and sky outside. Navy and sky blue website with a monitor showing real effects you can switch between clear, rain, snow, leaves, fog and night, a before-and-after depth comparison, a features list, screenshots, a privacy summary and a download section.">
 <meta name="description" content="WxGlance makes any wallpaper you love react to the real weather outside. Rain, snow, clouds, fog and stars appear when they are really happening where you are. For Windows 11.">
 <meta property="og:title" content="WxGlance: your wallpaper, live with the real sky">
 <meta property="og:description" content="Any wallpaper you love, with the weather it's really having. Live rain, snow, clouds, fog and stars for Windows 11.">
@@ -113,7 +113,7 @@
   <div class="wrap">
     <div class="intro">
       <h2>See it on a real desktop</h2>
-      <p>Screenshots from the app are on the way.</p>
+      <p>Screenshots from a real Windows 11 desktop.</p>
     </div>
     <div class="rail" id="rail" tabindex="0" aria-label="Screenshots"></div>
     <div class="rail-nav">
@@ -198,16 +198,17 @@
     '<div class="feature">' + ico(p) + '<h3>' + t + '</h3><p>' + d + '</p></div>').join("");
 
   const shots = [
-    ["It's raining outside. Now it's raining on your desktop.", "An illustrated wallpaper with live rain and darker clouds over it"],
-    ["Your art, the real sky.", "The same wallpaper on a clear day, a cloudy day and a snowy day"],
-    ["Night falls when it really does.", "A dimmed desktop at dusk with stars and the real moon"],
-    ["The right wallpaper for every kind of day.", "The Library with weather, season and time-of-day tags"],
-    ["Bring your own effects.", "The Effects page with a Lively web effect and its sliders"],
-    ["Pauses for games. Light on your PC.", "Display settings with the Effects quality choice"]
+    ["It's raining outside. Now it's raining on your desktop.", "1-rain", "A dark mountain lake wallpaper with live rain falling over it"],
+    ["Your art, the real sky.", "2-three-skies", "Three desktops side by side: a clear day with the sun, a cloudy night and falling snow"],
+    ["Night falls when it really does.", "3-night", "A mountain ridge at night with the real moon and stars"],
+    ["The right wallpaper for every kind of day.", "4-library", "The Library with weather, season and time-of-day tag icons on each photo"],
+    ["Bring your own effects.", "5-effects", "The Effects page with a Lively web effect and its sliders"],
+    ["Pauses for games. Light on your PC.", "6-system", "The System page with Pause for fullscreen apps, Pause on battery and the screensaver"],
+    ["Every layer follows the real weather.", "7-weather", "The Weather page with each weather layer set to follow the weather"]
   ];
   const rail = document.getElementById("rail");
-  rail.innerHTML = shots.map(([cap, shot], i) =>
-    '<figure class="shot" style="margin:0"><div class="ph"><div><span>Screenshot ' + (i + 1) + ' coming soon</span>' + shot + '</div></div><h3>' + cap + '</h3></figure>').join("");
+  rail.innerHTML = shots.map(([cap, img, alt]) =>
+    '<figure class="shot" style="margin:0"><a href="assets/shots/' + img + '.webp" title="Open full size"><img class="ph" src="assets/shots/' + img + '.webp" alt="' + alt + '" loading="lazy"></a><h3>' + cap + '</h3></figure>').join("");
   const step = d => { const w = rail.querySelector(".shot").offsetWidth + 20; rail.scrollBy({ left: d * w, behavior: "smooth" }); };
   document.getElementById("prev").addEventListener("click", () => step(-1));
   document.getElementById("next").addEventListener("click", () => step(1));
