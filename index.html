@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#14203A">
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg?v=20261229h">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261229h">
-<link rel="stylesheet" href="style.css?v=20261229h">
+<link rel="stylesheet" href="style.css?v=20261229i">
 </head>
 <body>
 <header class="top">
@@ -163,10 +163,13 @@
         <tr><th scope="row">Your own photos, art and tags</th><td class="y">Yes</td><td class="y">Yes</td></tr>
         <tr><th scope="row">Rain, snow, leaves, fog, clouds and sun, drawn flat</th><td class="y">Yes</td><td class="y">Yes</td></tr>
         <tr><th scope="row">Stars at night</th><td class="y">Yes</td><td class="y">Yes</td></tr>
+        <tr><th scope="row">Several screens: the same picture on each, with effects on all of them</th><td class="y">Yes</td><td class="y">Yes</td></tr>
         <tr><th scope="row">Sharing scenes, and your own effects with all their settings</th><td class="y">Yes</td><td class="y">Yes</td></tr>
         <tr><th scope="row">Depth effects: weather behind and in front of things, sky behind the land</th><td class="n">No</td><td class="y">Yes</td></tr>
         <tr><th scope="row">The real moon and auroras</th><td class="n">No</td><td class="y">Yes</td></tr>
         <tr><th scope="row">Fine-tuning the built-in effects</th><td class="n">No</td><td class="y">Yes</td></tr>
+        <tr><th scope="row">A different picture on each screen, picked by WxGlance to fit the weather</th><td class="n">No</td><td class="y">Yes</td></tr>
+        <tr><th scope="row">Clouds, fog and sun stretched across screens side by side (experimental)</th><td class="n">No</td><td class="y">Yes</td></tr>
         <tr><th scope="row">Screensaver</th><td class="n">No</td><td class="y">Yes</td></tr>
       </tbody>
     </table>
@@ -234,10 +237,10 @@
       '<path d="M8 12h16M30 12h2M8 28h4M18 28h14"/><circle cx="27" cy="12" r="3"/><circle cx="15" cy="28" r="3" stroke="#FFC44D"/>'],
     ["Light on your PC", "Effects run on your graphics card with Sharp, Balanced and Light quality. When a game or video covers a screen, its effects freeze and use no processor time, and they can pause on battery too.",
       '<rect x="6" y="9" width="28" height="18" rx="3"/><path d="M15 33h10M20 27v6"/><path d="M17 14v8M23 14v8" stroke="#5B9DFF"/>'],
-    ["Every screen, and a screensaver", "Play effects on all your monitors or stretch one sky across them. As a screensaver it shows your live weather, or a full day of every kind of weather in about five minutes.",
+    ["Every screen, and a screensaver", "Effects play on all your monitors. With Pro, each screen can get its own picture that fits the weather, and the clouds, fog and sun can stretch across screens side by side (experimental). As a screensaver it shows your live weather, or a full day of every kind of weather in about five minutes.",
       '<rect x="4" y="10" width="15" height="12" rx="2"/><rect x="21" y="10" width="15" height="12" rx="2"/><path d="M8 28h24" stroke="#FFC44D"/>']
   ];
-  const pro = { "The sky goes behind the land": "Pro", "The real moon": "Pro", "Auroras, when they're really possible": "Pro", "Every screen, and a screensaver": "Screensaver is Pro" };
+  const pro = { "The sky goes behind the land": "Pro", "The real moon": "Pro", "Auroras, when they're really possible": "Pro", "Every screen, and a screensaver": "Partly Pro" };
   document.getElementById("featureList").innerHTML = features.map(([t, d, p]) =>
     '<div class="feature">' + ico(p) + (pro[t] ? '<span class="pro">' + pro[t] + '</span>' : '') + '<h3>' + t + '</h3><p>' + d + '</p></div>').join("");
 
