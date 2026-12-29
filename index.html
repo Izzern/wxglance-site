@@ -78,7 +78,7 @@
 <section class="band depth" id="depth">
   <div class="wrap">
     <div class="intro">
-      <h2>Weather that falls into the picture, not on top of it</h2>
+      <h2>Weather that falls through the picture, behind things and in front of them</h2>
       <p>WxGlance works out how far away everything in your picture is, right on your PC. Rain, snow and leaves fall at three distances: fine and hazy far away, behind the people, trees and buildings in the middle, and a few big, soft ones right in front of you. Fog thickens with distance, so far hills fade first.</p>
     </div>
     <div class="tabs" role="tablist" aria-label="Weather">
@@ -288,7 +288,7 @@
 
 
   const depth = {
-    rain: ["Heavy rain at three distances: faint far away, passing behind the people and lamps in the middle, with splashes only on the ground.", true],
+    rain: ["Heavy rain at three distances: faint far away, passing behind the people and lamps in the middle, and bigger drops falling in front of them, with splashes only on the ground.", true],
     snow: ["Heavy snow at three distances: fine flakes deep in the forest, flakes passing behind the pines, and a few big, soft ones up close.", true],
     leaves: ["Small, hazy leaves out over the lake, leaves passing behind the near pines, and a few big, soft ones drifting right past you.", true],
     fog: ["Far trees fade into the fog one after another, while the road up close stays clear.", true]
@@ -312,7 +312,7 @@
   const screen = document.getElementById("screen");
   const chip = {
     clear: ["Clear", "The real sun, drawn over the sea"],
-    rain: ["Rain", "Rain falls behind the people and lamps"],
+    rain: ["Rain", "Rain behind and in front of the people and lamps"],
     snow: ["Snow", "Heavy snow, near and far between the pines"],
     leaves: ["Leaves", "Autumn leaves behind and in front of the pines"],
     fog: ["Fog", "Far trees fade first"],
