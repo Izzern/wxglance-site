@@ -23,3 +23,9 @@ The six grey boxes in the Screenshots section are placeholders, listed in `shots
 
 If the app starts talking to a new service, or stops, update the table in `privacy.html` and its date before that
 version is released.
+
+## The "Your art, the real sky" picture
+
+`three_skies.py` joins the clear, cloudy and snow desktop screenshots of one wallpaper into one continuous picture,
+after lining each shot up on the clear one. Run `python three_skies.py CLEAR.png CLOUDY.png SNOW.png assets/shots/2-three-skies.webp`
+(it needs Pillow and numpy), then change the `?v=` tag.

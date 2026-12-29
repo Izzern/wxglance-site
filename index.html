@@ -10,14 +10,14 @@
 <meta property="og:description" content="Any wallpaper you love, with the weather it's really having. Live rain, snow, clouds, fog and stars for Windows 11.">
 <meta property="og:image" content="assets/icon-256.png">
 <meta name="theme-color" content="#14203A">
-<link rel="icon" type="image/svg+xml" href="assets/icon.svg?v=20261229">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261229">
-<link rel="stylesheet" href="style.css?v=20261229">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg?v=20261229b">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261229b">
+<link rel="stylesheet" href="style.css?v=20261229b">
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="WxGlance home"><img src="assets/lockup-dark.svg?v=20261229" alt="WxGlance" width="160" height="36"></a>
+    <a class="brand" href="#top" aria-label="WxGlance home"><img src="assets/lockup-dark.svg?v=20261229b" alt="WxGlance" width="160" height="36"></a>
     <nav aria-label="Main">
       <a class="hide-s" href="#depth">Depth</a>
       <a class="hide-s" href="#features">Features</a>
@@ -43,12 +43,12 @@
 
     <div class="monitor">
       <div class="screen" id="screen" data-wx="clear" role="img" aria-label="A wallpaper with WxGlance's live weather effects">
-        <img class="shot-wx on" data-wx="clear" src="assets/depth/clear.webp?v=20261229" alt="" width="1600" height="900">
-        <img class="shot-wx" data-wx="rain" src="assets/depth/rain-after.webp?v=20261229" alt="" width="1600" height="900" loading="lazy">
-        <img class="shot-wx" data-wx="snow" src="assets/depth/snow-after.webp?v=20261229" alt="" width="1600" height="900" loading="lazy">
-        <img class="shot-wx" data-wx="leaves" src="assets/depth/leaves-after.webp?v=20261229" alt="" width="1600" height="900" loading="lazy">
-        <img class="shot-wx" data-wx="fog" src="assets/depth/fog-after.webp?v=20261229" alt="" width="1600" height="900" loading="lazy">
-        <img class="shot-wx" data-wx="night" src="assets/depth/night.webp?v=20261229" alt="" width="1600" height="900" loading="lazy">
+        <img class="shot-wx on" data-wx="clear" src="assets/depth/clear.webp?v=20261229b" alt="" width="1600" height="900">
+        <img class="shot-wx" data-wx="rain" src="assets/depth/rain-after.webp?v=20261229b" alt="" width="1600" height="900" loading="lazy">
+        <img class="shot-wx" data-wx="snow" src="assets/depth/snow-after.webp?v=20261229b" alt="" width="1600" height="900" loading="lazy">
+        <img class="shot-wx" data-wx="leaves" src="assets/depth/leaves-after.webp?v=20261229b" alt="" width="1600" height="900" loading="lazy">
+        <img class="shot-wx" data-wx="fog" src="assets/depth/fog-after.webp?v=20261229b" alt="" width="1600" height="900" loading="lazy">
+        <img class="shot-wx" data-wx="night" src="assets/depth/night.webp?v=20261229b" alt="" width="1600" height="900" loading="lazy">
         <div class="chip" aria-live="polite"><b id="chipT">Clear</b><span id="chipD">The real sun, drawn over the sea</span></div>
       </div>
       <div class="stand" aria-hidden="true"></div>
@@ -88,7 +88,7 @@
       <button type="button" role="tab" data-k="fog" aria-selected="false">Fog</button>
     </div>
     <div class="compare" id="compare">
-      <img id="cmpAfter" src="assets/depth/rain-after.webp?v=20261229" alt="" width="1600" height="900">
+      <img id="cmpAfter" src="assets/depth/rain-after.webp?v=20261229b" alt="" width="1600" height="900">
       <div class="before" id="cmpBeforeWrap"><img id="cmpBefore" alt="" width="1600" height="900"></div>
       <span class="tag l" id="tagL">Before</span><span class="tag r">With depth</span>
       <div class="handle" id="handle" aria-hidden="true"></div>
@@ -143,7 +143,7 @@
 <section class="band download" id="download">
   <div class="wrap">
     <div class="card">
-      <img src="assets/icon.svg?v=20261229" alt="" width="112" height="112">
+      <img src="assets/icon.svg?v=20261229b" alt="" width="112" height="112">
       <div>
         <h2>Get WxGlance</h2>
         <p>The first public version is almost ready. Downloads open here soon.</p>
@@ -159,7 +159,7 @@
 <footer>
   <div class="wrap">
     <div>
-      <img src="assets/lockup-dark.svg?v=20261229" alt="WxGlance" width="134" height="30">
+      <img src="assets/lockup-dark.svg?v=20261229b" alt="WxGlance" width="134" height="30">
       <p>Weather data from MET Norway and the NOAA Aviation Weather Center. Aurora forecasts from the NOAA Space Weather Prediction Center. NOAA does not endorse WxGlance. Place search uses data &copy; OpenStreetMap contributors.</p>
       <p>&copy; 2026 WxGlance</p>
     </div>
@@ -208,7 +208,7 @@
   ];
   const rail = document.getElementById("rail");
   rail.innerHTML = shots.map(([cap, img, alt]) =>
-    '<figure class="shot" style="margin:0"><a href="assets/shots/' + img + '.webp?v=20261229" title="Open full size"><img class="ph" src="assets/shots/' + img + '.webp?v=20261229" alt="' + alt + '" loading="lazy"></a><h3>' + cap + '</h3></figure>').join("");
+    '<figure class="shot" style="margin:0"><a href="assets/shots/' + img + '.webp?v=20261229b" title="Open full size"><img class="ph" src="assets/shots/' + img + '.webp?v=20261229b" alt="' + alt + '" loading="lazy"></a><h3>' + cap + '</h3></figure>').join("");
   const step = d => { const w = rail.querySelector(".shot").offsetWidth + 20; rail.scrollBy({ left: d * w, behavior: "smooth" }); };
   document.getElementById("prev").addEventListener("click", () => step(-1));
   document.getElementById("next").addEventListener("click", () => step(1));
@@ -226,9 +226,9 @@
   rng.addEventListener("input", () => setPos(rng.value));
   const pick = k => {
     const [cap, has] = depth[k];
-    document.getElementById("cmpAfter").src = "assets/depth/" + k + "-after.webp?v=20261229";
+    document.getElementById("cmpAfter").src = "assets/depth/" + k + "-after.webp?v=20261229b";
     const bi = document.getElementById("cmpBefore");
-    if (has) bi.src = "assets/depth/" + k + "-before.webp?v=20261229"; else bi.removeAttribute("src");
+    if (has) bi.src = "assets/depth/" + k + "-before.webp?v=20261229b"; else bi.removeAttribute("src");
     cmp.classList.toggle("single", !has);
     document.getElementById("cmpCap").textContent = cap;
     document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.k === k));
