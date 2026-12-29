@@ -10,18 +10,19 @@
 <meta property="og:description" content="Any wallpaper you love, with the weather it's really having. Live rain, snow, clouds, fog and stars for Windows 11.">
 <meta property="og:image" content="assets/icon-256.png">
 <meta name="theme-color" content="#14203A">
-<link rel="icon" type="image/svg+xml" href="assets/icon.svg?v=20261229g">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261229g">
-<link rel="stylesheet" href="style.css?v=20261229g">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg?v=20261229h">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261229h">
+<link rel="stylesheet" href="style.css?v=20261229h">
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="WxGlance home"><img src="assets/lockup-dark.svg?v=20261229g" alt="WxGlance" width="160" height="36"></a>
+    <a class="brand" href="#top" aria-label="WxGlance home"><img src="assets/lockup-dark.svg?v=20261229h" alt="WxGlance" width="160" height="36"></a>
     <nav aria-label="Main">
       <a class="hide-s" href="#depth">Depth</a>
       <a class="hide-s" href="#features">Features</a>
       <a class="hide-s" href="#screenshots">Screenshots</a>
+      <a class="hide-s" href="#plans">Pro</a>
       <a href="privacy.html">Privacy</a>
       <a class="btn sun" href="#download">Download</a>
     </nav>
@@ -39,21 +40,23 @@
         <a class="btn ghost" href="#features">See what it does</a>
       </div>
       <p class="fine">No account. No API key. Light on your PC.</p>
+      <p class="fine">Flat effects are free. Depth, the real moon, auroras and the screensaver are part of <a href="#plans">Pro</a>.</p>
     </div>
 
     <div class="monitor">
       <div class="screen" id="screen" data-wx="tour" role="img" aria-label="WxGlance's weather effects on several wallpapers">
-        <video class="shot-wx on" data-wx="tour" id="tour" muted loop playsinline preload="metadata" poster="assets/video/website-loop-poster.webp?v=20261229g" width="1280" height="720" aria-hidden="true">
-          <source src="assets/video/website-loop.webm?v=20261229g" type="video/webm">
-          <source src="assets/video/website-loop.mp4?v=20261229g" type="video/mp4">
+        <video class="shot-wx on" data-wx="tour" id="tour" muted loop playsinline preload="metadata" poster="assets/video/website-loop-poster.webp?v=20261229h" width="1280" height="720" aria-hidden="true">
+          <source src="assets/video/website-loop.webm?v=20261229h" type="video/webm">
+          <source src="assets/video/website-loop.mp4?v=20261229h" type="video/mp4">
         </video>
-        <img class="shot-wx" data-wx="clear" src="assets/depth/clear.webp?v=20261229g" alt="" width="1600" height="900">
-        <img class="shot-wx" data-wx="rain" src="assets/depth/rain-after.webp?v=20261229g" alt="" width="1600" height="900" loading="lazy">
-        <img class="shot-wx" data-wx="snow" src="assets/depth/snow-after.webp?v=20261229g" alt="" width="1600" height="900" loading="lazy">
-        <img class="shot-wx" data-wx="leaves" src="assets/depth/leaves-after.webp?v=20261229g" alt="" width="1600" height="900" loading="lazy">
-        <img class="shot-wx" data-wx="fog" src="assets/depth/fog-after.webp?v=20261229g" alt="" width="1600" height="900" loading="lazy">
-        <img class="shot-wx" data-wx="night" src="assets/depth/night.webp?v=20261229g" alt="" width="1600" height="900" loading="lazy">
+        <img class="shot-wx" data-wx="clear" src="assets/depth/clear.webp?v=20261229h" alt="" width="1600" height="900">
+        <img class="shot-wx" data-wx="rain" src="assets/depth/rain-after.webp?v=20261229h" alt="" width="1600" height="900" loading="lazy">
+        <img class="shot-wx" data-wx="snow" src="assets/depth/snow-after.webp?v=20261229h" alt="" width="1600" height="900" loading="lazy">
+        <img class="shot-wx" data-wx="leaves" src="assets/depth/leaves-after.webp?v=20261229h" alt="" width="1600" height="900" loading="lazy">
+        <img class="shot-wx" data-wx="fog" src="assets/depth/fog-after.webp?v=20261229h" alt="" width="1600" height="900" loading="lazy">
+        <img class="shot-wx" data-wx="night" src="assets/depth/night.webp?v=20261229h" alt="" width="1600" height="900" loading="lazy">
         <div class="chip" aria-live="polite"><b id="chipT">Tour</b><span id="chipD">Simulated weather</span></div>
+        <button type="button" class="bigplay" id="bigPlay" hidden aria-label="Play the tour video"><span class="i-play" aria-hidden="true"></span>Play the tour</button>
         <button type="button" class="vbtn" id="tourBtn" aria-label="Pause the video"><span class="i-pause" aria-hidden="true"></span></button>
       </div>
       <div class="stand" aria-hidden="true"></div>
@@ -94,7 +97,7 @@
       <button type="button" role="tab" data-k="fog" aria-selected="false">Fog</button>
     </div>
     <div class="compare" id="compare">
-      <img id="cmpAfter" src="assets/depth/rain-after.webp?v=20261229g" alt="" width="1600" height="900">
+      <img id="cmpAfter" src="assets/depth/rain-after.webp?v=20261229h" alt="" width="1600" height="900">
       <div class="before" id="cmpBeforeWrap"><img id="cmpBefore" alt="" width="1600" height="900"></div>
       <span class="tag l" id="tagL">Flat effects · Free</span><span class="tag r">Depth effects · Pro</span>
       <div class="handle" id="handle" aria-hidden="true"></div>
@@ -147,14 +150,37 @@
   </div>
 </section>
 
+<section class="band plans" id="plans">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Free, with more in Pro</h2>
+      <p>WxGlance will come in a free version and Pro. The plan is that everyone gets all of Pro for the first 7 days, then keeps the free version unless they get Pro. Nothing you set up is lost, and Pro settings come back when you have Pro. WxGlance isn't on sale yet.</p>
+    </div>
+    <table class="plan-table">
+      <thead><tr><th scope="col">What you get</th><th scope="col">Free</th><th scope="col">Pro</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Wallpapers picked by the real weather, season and time of day</th><td class="y">Yes</td><td class="y">Yes</td></tr>
+        <tr><th scope="row">Your own photos, art and tags</th><td class="y">Yes</td><td class="y">Yes</td></tr>
+        <tr><th scope="row">Rain, snow, leaves, fog, clouds and sun, drawn flat</th><td class="y">Yes</td><td class="y">Yes</td></tr>
+        <tr><th scope="row">Stars at night</th><td class="y">Yes</td><td class="y">Yes</td></tr>
+        <tr><th scope="row">Sharing scenes, and your own effects with all their settings</th><td class="y">Yes</td><td class="y">Yes</td></tr>
+        <tr><th scope="row">Depth effects: weather behind and in front of things, sky behind the land</th><td class="n">No</td><td class="y">Yes</td></tr>
+        <tr><th scope="row">The real moon and auroras</th><td class="n">No</td><td class="y">Yes</td></tr>
+        <tr><th scope="row">Fine-tuning the built-in effects</th><td class="n">No</td><td class="y">Yes</td></tr>
+        <tr><th scope="row">Screensaver</th><td class="n">No</td><td class="y">Yes</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
 <section class="band download" id="download">
   <div class="wrap">
     <div class="card">
-      <img src="assets/icon.svg?v=20261229g" alt="" width="112" height="112">
+      <img src="assets/icon.svg?v=20261229h" alt="" width="112" height="112">
       <div>
         <h2>Get WxGlance</h2>
         <p>The first public version is almost ready. Downloads open here soon.</p>
-        <div class="req"><span>Windows 11</span><span>Internet connection for weather</span><span>Also installs as a screensaver</span></div>
+        <div class="req"><span>Windows 11</span><span>Internet connection for weather</span><span>Also installs as a screensaver (Pro)</span></div>
       </div>
       <!-- When the download is live, put its address in href and change the text. -->
       <a class="btn navy" id="dl" href="#download" aria-disabled="true">Coming soon</a>
@@ -176,7 +202,7 @@
 <footer>
   <div class="wrap">
     <div>
-      <img src="assets/lockup-dark.svg?v=20261229g" alt="WxGlance" width="134" height="30">
+      <img src="assets/lockup-dark.svg?v=20261229h" alt="WxGlance" width="134" height="30">
       <p>Weather data from MET Norway and the NOAA Aviation Weather Center. Aurora forecasts from the NOAA Space Weather Prediction Center. NOAA does not endorse WxGlance. Place search uses data &copy; OpenStreetMap contributors.</p>
       <p>&copy; 2026 WxGlance</p>
     </div>
@@ -194,7 +220,7 @@
   const features = [
     ["Any wallpaper, real weather", "Tag your photos, anime and animated art in the Library by weather, season and day or night, and WxGlance picks the right one for the moment. It comes with 36 tagged landscape and city photos, so it looks right from the first minute.",
       '<rect x="5" y="8" width="30" height="22" rx="4"/><path d="M5 25l9-8 7 6 5-4 9 7"/><circle cx="27" cy="15" r="3" stroke="#FFC44D"/>'],
-    ["The sky goes behind the land", "The sun, moon, stars, aurora and clouds pass behind the mountains, trees and buildings in your picture. WxGlance finds the sky by itself, and you can paint a correction.",
+    ["The sky goes behind the land", "The sun, moon, stars, aurora and clouds pass behind the mountains, trees and buildings in your picture. WxGlance finds the sky by itself, and you can paint a correction. Part of depth effects.",
       '<path d="M4 30l9-12 6 7 7-10 10 15z"/><circle cx="25" cy="10" r="4" stroke="#FFC44D"/>'],
     ["Dusk and dawn, on the minute", "At your real sunset the sun sinks behind the horizon and the stars come out across the sky. At dawn they fade as the sun comes up. Clouds thicken with the real cloud cover.",
       '<path d="M20 6v4M6 20h4M30 20h4M10 10l3 3M27 13l3-3"/><path d="M12 24a8 8 0 0 1 16 0" stroke="#FFC44D"/><path d="M5 28h30M10 33h20"/>'],
@@ -204,15 +230,16 @@
       '<path d="M5 30c4-10 6-18 10-18s3 12 7 12 4-14 8-14 4 10 5 20" stroke="#5B9DFF"/><path d="M4 34h32"/>'],
     ["Accurate, and it shows its work", "Forecasts from MET Norway plus live reports from your nearest airport, worldwide. Rest the mouse on the tray icon to see the weather it's using and why this picture is on screen.",
       '<path d="M20 34s-11-9.5-11-18a11 11 0 0 1 22 0c0 8.5-11 18-11 18z"/><circle cx="20" cy="16" r="4" stroke="#5B9DFF"/>'],
-    ["Make it yours, and share it", "Every layer can follow the weather, stay on or turn off. Import Lively web effects or write your own, and share a picture with its tags and effects in one file. In English, Chinese, Japanese, German and Spanish.",
+    ["Make it yours, and share it", "Every layer can follow the weather, stay on or turn off, and with Pro you can fine-tune each built-in effect. Import Lively web effects or write your own, with all their settings, and share a picture with its tags and effects in one file. In English, Chinese, Japanese, German and Spanish.",
       '<path d="M8 12h16M30 12h2M8 28h4M18 28h14"/><circle cx="27" cy="12" r="3"/><circle cx="15" cy="28" r="3" stroke="#FFC44D"/>'],
     ["Light on your PC", "Effects run on your graphics card with Sharp, Balanced and Light quality. When a game or video covers a screen, its effects freeze and use no processor time, and they can pause on battery too.",
       '<rect x="6" y="9" width="28" height="18" rx="3"/><path d="M15 33h10M20 27v6"/><path d="M17 14v8M23 14v8" stroke="#5B9DFF"/>'],
     ["Every screen, and a screensaver", "Play effects on all your monitors or stretch one sky across them. As a screensaver it shows your live weather, or a full day of every kind of weather in about five minutes.",
       '<rect x="4" y="10" width="15" height="12" rx="2"/><rect x="21" y="10" width="15" height="12" rx="2"/><path d="M8 28h24" stroke="#FFC44D"/>']
   ];
+  const pro = { "The sky goes behind the land": "Pro", "The real moon": "Pro", "Auroras, when they're really possible": "Pro", "Every screen, and a screensaver": "Screensaver is Pro" };
   document.getElementById("featureList").innerHTML = features.map(([t, d, p]) =>
-    '<div class="feature">' + ico(p) + '<h3>' + t + '</h3><p>' + d + '</p></div>').join("");
+    '<div class="feature">' + ico(p) + (pro[t] ? '<span class="pro">' + pro[t] + '</span>' : '') + '<h3>' + t + '</h3><p>' + d + '</p></div>').join("");
 
   const shots = [
     ["It's raining outside. Now it's raining on your desktop.", "1-rain", "A desktop with a teal mountain lake wallpaper and live rain falling over it"],
@@ -225,12 +252,12 @@
   ];
   const rail = document.getElementById("rail");
   const cardHtml = (copy) => ([cap, img, alt]) =>
-    '<figure class="shot" style="margin:0"' + (copy ? ' aria-hidden="true"' : '') + '><a href="assets/shots/' + img + '.webp?v=20261229g" title="Open full size"' + (copy ? ' tabindex="-1"' : '') + '><img class="ph" src="assets/shots/' + img + '.webp?v=20261229g" alt="' + (copy ? '' : alt) + '" loading="lazy"></a><h3>' + cap + '</h3></figure>';
+    '<figure class="shot" style="margin:0"' + (copy ? ' aria-hidden="true"' : '') + '><a href="assets/shots/' + img + '.webp?v=20261229h" title="Open full size"' + (copy ? ' tabindex="-1"' : '') + '><img class="ph" src="assets/shots/' + img + '.webp?v=20261229h" alt="' + (copy ? '' : alt) + '" loading="lazy"></a><h3>' + cap + '</h3></figure>';
   // The pictures are listed twice so the strip can keep sliding forward past the last one into the first.
   rail.innerHTML = shots.map(cardHtml(false)).join("") + shots.map(cardHtml(true)).join("");
   const viewer = document.getElementById("viewer"), vImg = document.getElementById("viewerImg");
   const vCap = document.getElementById("vCap"), vNum = document.getElementById("vNum"), vPlay = document.getElementById("vPlay");
-  const src = i => "assets/shots/" + shots[i][1] + ".webp?v=20261229g";
+  const src = i => "assets/shots/" + shots[i][1] + ".webp?v=20261229h";
   let cur = 0, slides = null;
   const setBtn = (btn, playing, onLabel, offLabel, offText) => {
     btn.setAttribute("aria-pressed", playing); btn.setAttribute("aria-label", playing ? onLabel : offLabel);
@@ -304,9 +331,9 @@
   rng.addEventListener("input", () => setPos(rng.value));
   const pick = k => {
     const [cap, has] = depth[k];
-    document.getElementById("cmpAfter").src = "assets/depth/" + k + "-after.webp?v=20261229g";
+    document.getElementById("cmpAfter").src = "assets/depth/" + k + "-after.webp?v=20261229h";
     const bi = document.getElementById("cmpBefore");
-    if (has) bi.src = "assets/depth/" + k + "-before.webp?v=20261229g"; else bi.removeAttribute("src");
+    if (has) bi.src = "assets/depth/" + k + "-before.webp?v=20261229h"; else bi.removeAttribute("src");
     cmp.classList.toggle("single", !has);
     document.getElementById("cmpCap").textContent = cap;
     document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.k === k));
@@ -330,14 +357,30 @@
   let tourWanted = !matchMedia("(prefers-reduced-motion: reduce)").matches, inView = true;
   const tourSync = () => {
     const play = tourWanted && inView && screen.dataset.wx === "tour" && !document.hidden;
-    if (play) tour.play().catch(() => { tourWanted = false; tourIcon(); }); else tour.pause();
+    tour.muted = true;
+    if (play && tour.paused) tour.play().then(() => { blocked = false; tourIcon(); }).catch(e => {
+      // Only a browser that refuses autoplay counts as a refusal. An interrupted try (a pause, a slow download) is tried again below.
+      if (e && e.name === "NotAllowedError") { blocked = true; tourIcon(); }
+    });
+    if (!play && !tour.paused) tour.pause();
     tourIcon();
   };
+  let blocked = false;
+  // Try again once the video can play, and on the visitor's first touch, click or key if the browser held it back.
+  ["loadeddata", "canplay"].forEach(ev => tour.addEventListener(ev, () => tourSync()));
+  const nudge = () => { if (blocked) { blocked = false; tourSync(); } };
+  ["pointerdown", "keydown", "touchstart"].forEach(ev => addEventListener(ev, nudge, { passive: true }));
+  tour.addEventListener("play", () => tourIcon());
+  tour.addEventListener("pause", () => tourIcon());
   const tourIcon = () => {
-    tourBtn.querySelector("span").className = tourWanted ? "i-pause" : "i-play";
-    tourBtn.setAttribute("aria-label", tourWanted ? "Pause the video" : "Play the video");
+    const on = tourWanted && !blocked;
+    tourBtn.querySelector("span").className = on ? "i-pause" : "i-play";
+    tourBtn.setAttribute("aria-label", on ? "Pause the video" : "Play the video");
+    bigPlay.hidden = on || screen.dataset.wx !== "tour";
   };
-  tourBtn.addEventListener("click", () => { tourWanted = !tourWanted; tourSync(); });
+  const bigPlay = document.getElementById("bigPlay");
+  bigPlay.addEventListener("click", () => { tourWanted = true; blocked = false; tourSync(); });
+  tourBtn.addEventListener("click", () => { tourWanted = !(tourWanted && !blocked); blocked = false; tourSync(); });
   if ("IntersectionObserver" in window) new IntersectionObserver(es => { inView = es[0].isIntersecting; tourSync(); }).observe(screen);
   document.addEventListener("visibilitychange", tourSync);
   const show = wx => {

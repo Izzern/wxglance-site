@@ -215,3 +215,24 @@ footer p { max-width: 46em; margin-top: 10px; }
   html { scroll-behavior: auto; }
   .shot-wx { transition: none !important; }
 }
+
+/* Tour video: a clear play button when it is not playing */
+.bigplay {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 10px;
+  min-height: 52px; padding: 0 24px 0 20px; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--sun); color: var(--navy); font: inherit; font-size: 17px; font-weight: 700; box-shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+.bigplay[hidden] { display: none; }
+.bigplay:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
+
+/* Pro tags and the free and Pro table */
+.feature .pro, .pro-tag { display: inline-block; margin-bottom: 8px; padding: 3px 10px; border-radius: 999px; background: var(--navy); color: var(--sun); font-size: 12px; font-weight: 700; letter-spacing: .02em; }
+.plan-table { width: 100%; max-width: 860px; border-collapse: collapse; margin-top: 8px; font-size: 16px; }
+.plan-table th, .plan-table td { padding: 12px 14px; border-bottom: 1px solid rgba(20,32,58,.14); text-align: left; vertical-align: top; }
+.plan-table thead th { font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); border-bottom: 2px solid var(--navy); }
+.plan-table td { width: 90px; text-align: center; font-weight: 650; }
+.plan-table thead th:not(:first-child) { text-align: center; }
+.plan-table td.n { color: var(--muted); font-weight: 400; }
+.plan-table thead th:last-child, .plan-table td:last-child { background: rgba(255,196,77,.14); }
+@media (max-width: 560px) { .plan-table { font-size: 15px; } .plan-table th, .plan-table td { padding: 10px 8px; } .plan-table td { width: 56px; } }
+.hero .fine a { color: var(--white); }
