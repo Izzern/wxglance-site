@@ -218,8 +218,10 @@
     ["Every layer follows the real weather.", "7-weather", "The Weather page with each weather layer set to follow the weather"]
   ];
   const rail = document.getElementById("rail");
-  rail.innerHTML = shots.map(([cap, img, alt]) =>
-    '<figure class="shot" style="margin:0"><a href="assets/shots/' + img + '.webp?v=20261229e" title="Open full size"><img class="ph" src="assets/shots/' + img + '.webp?v=20261229e" alt="' + alt + '" loading="lazy"></a><h3>' + cap + '</h3></figure>').join("");
+  const cardHtml = (copy) => ([cap, img, alt]) =>
+    '<figure class="shot" style="margin:0"' + (copy ? ' aria-hidden="true"' : '') + '><a href="assets/shots/' + img + '.webp?v=20261229e" title="Open full size"' + (copy ? ' tabindex="-1"' : '') + '><img class="ph" src="assets/shots/' + img + '.webp?v=20261229e" alt="' + (copy ? '' : alt) + '" loading="lazy"></a><h3>' + cap + '</h3></figure>';
+  // The pictures are listed twice so the strip can keep sliding forward past the last one into the first.
+  rail.innerHTML = shots.map(cardHtml(false)).join("") + shots.map(cardHtml(true)).join("");
   const viewer = document.getElementById("viewer"), vImg = document.getElementById("viewerImg");
   const vCap = document.getElementById("vCap"), vNum = document.getElementById("vNum"), vPlay = document.getElementById("vPlay");
   const src = i => "assets/shots/" + shots[i][1] + ".webp?v=20261229e";
@@ -240,7 +242,7 @@
   rail.addEventListener("click", e => {
     const a = e.target.closest("a"); if (!a || !viewer.showModal) return;
     e.preventDefault();
-    open([...rail.querySelectorAll("a")].indexOf(a));
+    open([...rail.querySelectorAll("a")].indexOf(a) % shots.length);
     railPause(true);
     viewer.showModal();
   });
@@ -260,11 +262,14 @@
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let railOn = !calm, held = false, tick = null;
   const card = () => rail.querySelector(".shot").offsetWidth + 20;
+  const loop = () => shots.length * card();          // width of one full set of pictures
+  // Once the strip has slid into the second set, jump back to the same picture in the first set (looks the same).
+  const wrap = () => { const L = loop(); if (rail.scrollLeft >= L - 2) rail.scrollTo({ left: rail.scrollLeft - L, behavior: "auto" }); };
+  let settle = null;
+  rail.addEventListener("scroll", () => { clearTimeout(settle); settle = setTimeout(wrap, 150); });
   const step = d => {
-    const atEnd = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4;
-    if (d > 0 && atEnd) rail.scrollTo({ left: 0, behavior: calm ? "auto" : "smooth" });
-    else if (d < 0 && rail.scrollLeft <= 4) rail.scrollTo({ left: rail.scrollWidth, behavior: calm ? "auto" : "smooth" });
-    else rail.scrollBy({ left: d * card(), behavior: calm ? "auto" : "smooth" });
+    if (d < 0 && rail.scrollLeft < card() / 2) rail.scrollTo({ left: rail.scrollLeft + loop(), behavior: "auto" });
+    rail.scrollBy({ left: d * card(), behavior: calm ? "auto" : "smooth" });
   };
   const railRun = () => { clearInterval(tick); tick = railOn && !held ? setInterval(() => step(1), 5000) : null; };
   function railPause(h) { held = h; railRun(); }
