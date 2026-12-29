@@ -10,14 +10,14 @@
 <meta property="og:description" content="Any wallpaper you love, with the weather it's really having. Live rain, snow, clouds, fog and stars for Windows 11.">
 <meta property="og:image" content="assets/icon-256.png">
 <meta name="theme-color" content="#14203A">
-<link rel="icon" type="image/svg+xml" href="assets/icon.svg?v=20261229e">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261229e">
-<link rel="stylesheet" href="style.css?v=20261229f">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg?v=20261229g">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261229g">
+<link rel="stylesheet" href="style.css?v=20261229g">
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="WxGlance home"><img src="assets/lockup-dark.svg?v=20261229e" alt="WxGlance" width="160" height="36"></a>
+    <a class="brand" href="#top" aria-label="WxGlance home"><img src="assets/lockup-dark.svg?v=20261229g" alt="WxGlance" width="160" height="36"></a>
     <nav aria-label="Main">
       <a class="hide-s" href="#depth">Depth</a>
       <a class="hide-s" href="#features">Features</a>
@@ -42,25 +42,31 @@
     </div>
 
     <div class="monitor">
-      <div class="screen" id="screen" data-wx="clear" role="img" aria-label="A wallpaper with WxGlance's live weather effects">
-        <img class="shot-wx on" data-wx="clear" src="assets/depth/clear.webp?v=20261229e" alt="" width="1600" height="900">
-        <img class="shot-wx" data-wx="rain" src="assets/depth/rain-after.webp?v=20261229e" alt="" width="1600" height="900" loading="lazy">
-        <img class="shot-wx" data-wx="snow" src="assets/depth/snow-after.webp?v=20261229e" alt="" width="1600" height="900" loading="lazy">
-        <img class="shot-wx" data-wx="leaves" src="assets/depth/leaves-after.webp?v=20261229e" alt="" width="1600" height="900" loading="lazy">
-        <img class="shot-wx" data-wx="fog" src="assets/depth/fog-after.webp?v=20261229e" alt="" width="1600" height="900" loading="lazy">
-        <img class="shot-wx" data-wx="night" src="assets/depth/night.webp?v=20261229e" alt="" width="1600" height="900" loading="lazy">
-        <div class="chip" aria-live="polite"><b id="chipT">Clear</b><span id="chipD">The real sun, drawn over the sea</span></div>
+      <div class="screen" id="screen" data-wx="tour" role="img" aria-label="WxGlance's weather effects on several wallpapers">
+        <video class="shot-wx on" data-wx="tour" id="tour" muted loop playsinline preload="metadata" poster="assets/video/website-loop-poster.webp?v=20261229g" width="1280" height="720" aria-hidden="true">
+          <source src="assets/video/website-loop.webm?v=20261229g" type="video/webm">
+          <source src="assets/video/website-loop.mp4?v=20261229g" type="video/mp4">
+        </video>
+        <img class="shot-wx" data-wx="clear" src="assets/depth/clear.webp?v=20261229g" alt="" width="1600" height="900">
+        <img class="shot-wx" data-wx="rain" src="assets/depth/rain-after.webp?v=20261229g" alt="" width="1600" height="900" loading="lazy">
+        <img class="shot-wx" data-wx="snow" src="assets/depth/snow-after.webp?v=20261229g" alt="" width="1600" height="900" loading="lazy">
+        <img class="shot-wx" data-wx="leaves" src="assets/depth/leaves-after.webp?v=20261229g" alt="" width="1600" height="900" loading="lazy">
+        <img class="shot-wx" data-wx="fog" src="assets/depth/fog-after.webp?v=20261229g" alt="" width="1600" height="900" loading="lazy">
+        <img class="shot-wx" data-wx="night" src="assets/depth/night.webp?v=20261229g" alt="" width="1600" height="900" loading="lazy">
+        <div class="chip" aria-live="polite"><b id="chipT">Tour</b><span id="chipD">Simulated weather</span></div>
+        <button type="button" class="vbtn" id="tourBtn" aria-label="Pause the video"><span class="i-pause" aria-hidden="true"></span></button>
       </div>
       <div class="stand" aria-hidden="true"></div>
       <div class="switch" role="group" aria-label="Try a weather">
-        <button type="button" data-wx="clear" aria-pressed="true">Clear</button>
+        <button type="button" data-wx="tour" aria-pressed="true">Tour</button>
+        <button type="button" data-wx="clear" aria-pressed="false">Clear</button>
         <button type="button" data-wx="rain" aria-pressed="false">Rain</button>
         <button type="button" data-wx="snow" aria-pressed="false">Snow</button>
         <button type="button" data-wx="leaves" aria-pressed="false">Leaves</button>
         <button type="button" data-wx="fog" aria-pressed="false">Fog</button>
         <button type="button" data-wx="night" aria-pressed="false">Night</button>
       </div>
-      <p class="switch-note">WxGlance's own effects, on photos that come with the app.</p>
+      <p class="switch-note">WxGlance's own effects, on photos that come with the app. The tour shows simulated weather.</p>
     </div>
   </div>
 </section>
@@ -79,7 +85,7 @@
   <div class="wrap">
     <div class="intro">
       <h2>Weather that falls through the picture, behind things and in front of them</h2>
-      <p>WxGlance works out how far away everything in your picture is, right on your PC. Rain, snow and leaves fall at three distances: fine and hazy far away, behind the people, trees and buildings in the middle, and a few big, soft ones right in front of you. Fog thickens with distance, so far hills fade first.</p>
+      <p>The free version of WxGlance gives you flat effects: the weather drawn as one layer over your whole picture. Depth effects are part of WxGlance Pro. Pro works out how far away everything in your picture is, right on your PC, and rain, snow and leaves fall at three distances: fine and hazy far away, behind the people, trees and buildings in the middle, and a few big, soft ones right in front of you. Fog thickens with distance, so far hills fade first.</p>
     </div>
     <div class="tabs" role="tablist" aria-label="Weather">
       <button type="button" role="tab" data-k="rain" aria-selected="true">Rain</button>
@@ -88,14 +94,14 @@
       <button type="button" role="tab" data-k="fog" aria-selected="false">Fog</button>
     </div>
     <div class="compare" id="compare">
-      <img id="cmpAfter" src="assets/depth/rain-after.webp?v=20261229e" alt="" width="1600" height="900">
+      <img id="cmpAfter" src="assets/depth/rain-after.webp?v=20261229g" alt="" width="1600" height="900">
       <div class="before" id="cmpBeforeWrap"><img id="cmpBefore" alt="" width="1600" height="900"></div>
-      <span class="tag l" id="tagL">Before</span><span class="tag r">With depth</span>
+      <span class="tag l" id="tagL">Flat effects · Free</span><span class="tag r">Depth effects · Pro</span>
       <div class="handle" id="handle" aria-hidden="true"></div>
-      <input type="range" id="cmpRange" min="0" max="100" value="50" aria-label="Drag to compare before and with depth">
+      <input type="range" id="cmpRange" min="0" max="100" value="50" aria-label="Drag to compare flat effects and depth effects">
     </div>
     <p class="cmp-cap" id="cmpCap"></p>
-    <p class="cmp-note">Drawn by WxGlance's own effects on photos that come with it. Depth works on still pictures; videos and animated pictures show the effects as before.</p>
+    <p class="cmp-note">Drawn by WxGlance's own effects on photos that come with it. Depth works on still pictures; videos and animated pictures get flat effects.</p>
   </div>
 </section>
 
@@ -144,7 +150,7 @@
 <section class="band download" id="download">
   <div class="wrap">
     <div class="card">
-      <img src="assets/icon.svg?v=20261229e" alt="" width="112" height="112">
+      <img src="assets/icon.svg?v=20261229g" alt="" width="112" height="112">
       <div>
         <h2>Get WxGlance</h2>
         <p>The first public version is almost ready. Downloads open here soon.</p>
@@ -170,7 +176,7 @@
 <footer>
   <div class="wrap">
     <div>
-      <img src="assets/lockup-dark.svg?v=20261229e" alt="WxGlance" width="134" height="30">
+      <img src="assets/lockup-dark.svg?v=20261229g" alt="WxGlance" width="134" height="30">
       <p>Weather data from MET Norway and the NOAA Aviation Weather Center. Aurora forecasts from the NOAA Space Weather Prediction Center. NOAA does not endorse WxGlance. Place search uses data &copy; OpenStreetMap contributors.</p>
       <p>&copy; 2026 WxGlance</p>
     </div>
@@ -219,12 +225,12 @@
   ];
   const rail = document.getElementById("rail");
   const cardHtml = (copy) => ([cap, img, alt]) =>
-    '<figure class="shot" style="margin:0"' + (copy ? ' aria-hidden="true"' : '') + '><a href="assets/shots/' + img + '.webp?v=20261229e" title="Open full size"' + (copy ? ' tabindex="-1"' : '') + '><img class="ph" src="assets/shots/' + img + '.webp?v=20261229e" alt="' + (copy ? '' : alt) + '" loading="lazy"></a><h3>' + cap + '</h3></figure>';
+    '<figure class="shot" style="margin:0"' + (copy ? ' aria-hidden="true"' : '') + '><a href="assets/shots/' + img + '.webp?v=20261229g" title="Open full size"' + (copy ? ' tabindex="-1"' : '') + '><img class="ph" src="assets/shots/' + img + '.webp?v=20261229g" alt="' + (copy ? '' : alt) + '" loading="lazy"></a><h3>' + cap + '</h3></figure>';
   // The pictures are listed twice so the strip can keep sliding forward past the last one into the first.
   rail.innerHTML = shots.map(cardHtml(false)).join("") + shots.map(cardHtml(true)).join("");
   const viewer = document.getElementById("viewer"), vImg = document.getElementById("viewerImg");
   const vCap = document.getElementById("vCap"), vNum = document.getElementById("vNum"), vPlay = document.getElementById("vPlay");
-  const src = i => "assets/shots/" + shots[i][1] + ".webp?v=20261229e";
+  const src = i => "assets/shots/" + shots[i][1] + ".webp?v=20261229g";
   let cur = 0, slides = null;
   const setBtn = (btn, playing, onLabel, offLabel, offText) => {
     btn.setAttribute("aria-pressed", playing); btn.setAttribute("aria-label", playing ? onLabel : offLabel);
@@ -298,9 +304,9 @@
   rng.addEventListener("input", () => setPos(rng.value));
   const pick = k => {
     const [cap, has] = depth[k];
-    document.getElementById("cmpAfter").src = "assets/depth/" + k + "-after.webp?v=20261229e";
+    document.getElementById("cmpAfter").src = "assets/depth/" + k + "-after.webp?v=20261229g";
     const bi = document.getElementById("cmpBefore");
-    if (has) bi.src = "assets/depth/" + k + "-before.webp?v=20261229e"; else bi.removeAttribute("src");
+    if (has) bi.src = "assets/depth/" + k + "-before.webp?v=20261229g"; else bi.removeAttribute("src");
     cmp.classList.toggle("single", !has);
     document.getElementById("cmpCap").textContent = cap;
     document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.k === k));
@@ -311,6 +317,7 @@
 
   const screen = document.getElementById("screen");
   const chip = {
+    tour: ["Tour", "Simulated weather"],
     clear: ["Clear", "The real sun, drawn over the sea"],
     rain: ["Rain", "Rain behind and in front of the people and lamps"],
     snow: ["Snow", "Heavy snow, near and far between the pines"],
@@ -318,14 +325,35 @@
     fog: ["Fog", "Far trees fade first"],
     night: ["Night", "The real moon and stars over the city"]
   };
+  // The tour video plays by itself, silent and looping, unless the visitor asks for less motion or pauses it.
+  const tour = document.getElementById("tour"), tourBtn = document.getElementById("tourBtn");
+  let tourWanted = !matchMedia("(prefers-reduced-motion: reduce)").matches, inView = true;
+  const tourSync = () => {
+    const play = tourWanted && inView && screen.dataset.wx === "tour" && !document.hidden;
+    if (play) tour.play().catch(() => { tourWanted = false; tourIcon(); }); else tour.pause();
+    tourIcon();
+  };
+  const tourIcon = () => {
+    tourBtn.querySelector("span").className = tourWanted ? "i-pause" : "i-play";
+    tourBtn.setAttribute("aria-label", tourWanted ? "Pause the video" : "Play the video");
+  };
+  tourBtn.addEventListener("click", () => { tourWanted = !tourWanted; tourSync(); });
+  if ("IntersectionObserver" in window) new IntersectionObserver(es => { inView = es[0].isIntersecting; tourSync(); }).observe(screen);
+  document.addEventListener("visibilitychange", tourSync);
   const show = wx => {
     screen.dataset.wx = wx;
+    tourBtn.hidden = wx !== "tour";
     screen.querySelectorAll(".shot-wx").forEach(el => el.classList.toggle("on", el.dataset.wx === wx));
     document.getElementById("chipT").textContent = chip[wx][0];
     document.getElementById("chipD").textContent = chip[wx][1];
     document.querySelectorAll(".switch button").forEach(b => b.setAttribute("aria-pressed", b.dataset.wx === wx));
+    tourSync();
   };
-  document.querySelectorAll(".switch button").forEach(b => b.addEventListener("click", () => show(b.dataset.wx)));
+  document.querySelectorAll(".switch button").forEach(b => b.addEventListener("click", () => {
+    if (b.dataset.wx === "tour") tourWanted = true;     // choosing Tour is asking to watch it
+    show(b.dataset.wx);
+  }));
+  show("tour");
   document.getElementById("dl").addEventListener("click", e => { if (e.currentTarget.getAttribute("aria-disabled") === "true") e.preventDefault(); });
 }
 </script>

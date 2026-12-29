@@ -73,6 +73,12 @@ header.top nav .btn { min-height: 40px; padding: 0 16px; font-size: 15px; opacit
   backdrop-filter: blur(6px);
 }
 .chip b { font-size: 15px; }
+.vbtn {
+  position: absolute; right: 14px; bottom: 14px; width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer;
+  display: grid; place-items: center; background: rgba(13,22,40,.72); color: var(--white); backdrop-filter: blur(6px);
+}
+.vbtn[hidden] { display: none; }
+.vbtn:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
 .switch { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 22px; justify-content: center; }
 .switch button {
   min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.25);
