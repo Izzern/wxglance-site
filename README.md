@@ -27,5 +27,6 @@ version is released.
 ## The "Your art, the real sky" picture
 
 `three_skies.py` joins the clear, cloudy and snow desktop screenshots of one wallpaper into one continuous picture,
-after lining each shot up on the clear one. Run `python three_skies.py CLEAR.png CLOUDY.png SNOW.png assets/shots/2-three-skies.webp --taskbar` (the taskbar comes from the snow shot, so use one whose clock suits a daytime scene)
+after lining each shot up on the clear one. Run `python three_skies.py CLEAR.png CLOUDY.png SNOW.png assets/shots/2-three-skies.webp --taskbar`
+(the taskbar comes from the snow shot, so use one whose clock suits a daytime scene)
 (it needs Pillow and numpy), then change the `?v=` tag.
