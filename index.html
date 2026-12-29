@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#14203A">
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg?v=20261229e">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261229e">
-<link rel="stylesheet" href="style.css?v=20261229e">
+<link rel="stylesheet" href="style.css?v=20261229f">
 </head>
 <body>
 <header class="top">
@@ -119,6 +119,7 @@
     <div class="rail-nav">
       <button type="button" id="prev" aria-label="Previous screenshot">&#8592;</button>
       <button type="button" id="next" aria-label="Next screenshot">&#8594;</button>
+      <button type="button" id="railPlay" class="play" aria-pressed="false" aria-label="Pause moving through screenshots"><span class="i-pause" aria-hidden="true"></span><span class="lbl">Pause</span></button>
     </div>
   </div>
 </section>
@@ -156,7 +157,15 @@
 </section>
 </main>
 
-<dialog id="viewer" aria-label="Screenshot, full size"><img id="viewerImg" alt=""><p>Click anywhere or press Esc to close</p></dialog>
+<dialog id="viewer" aria-label="Screenshot, full size">
+  <img id="viewerImg" alt="">
+  <div class="v-bar">
+    <button type="button" id="vPrev" aria-label="Previous screenshot">&#8592;</button>
+    <button type="button" id="vPlay" class="play" aria-pressed="false" aria-label="Start slideshow"><span class="i-play" aria-hidden="true"></span><span class="lbl">Slideshow</span></button>
+    <button type="button" id="vNext" aria-label="Next screenshot">&#8594;</button>
+  </div>
+  <p><span id="vCap"></span> <span id="vNum"></span><br>Click the picture or press Esc to close. Arrow keys move between screenshots.</p>
+</dialog>
 
 <footer>
   <div class="wrap">
@@ -212,17 +221,64 @@
   rail.innerHTML = shots.map(([cap, img, alt]) =>
     '<figure class="shot" style="margin:0"><a href="assets/shots/' + img + '.webp?v=20261229e" title="Open full size"><img class="ph" src="assets/shots/' + img + '.webp?v=20261229e" alt="' + alt + '" loading="lazy"></a><h3>' + cap + '</h3></figure>').join("");
   const viewer = document.getElementById("viewer"), vImg = document.getElementById("viewerImg");
+  const vCap = document.getElementById("vCap"), vNum = document.getElementById("vNum"), vPlay = document.getElementById("vPlay");
+  const src = i => "assets/shots/" + shots[i][1] + ".webp?v=20261229e";
+  let cur = 0, slides = null;
+  const setBtn = (btn, playing, onLabel, offLabel, offText) => {
+    btn.setAttribute("aria-pressed", playing); btn.setAttribute("aria-label", playing ? onLabel : offLabel);
+    btn.querySelector("span").className = playing ? "i-pause" : "i-play";
+    btn.querySelector(".lbl").textContent = playing ? "Pause" : offText;
+  };
+  const open = i => {
+    cur = (i + shots.length) % shots.length;
+    vImg.src = src(cur); vImg.alt = shots[cur][2];
+    vCap.textContent = shots[cur][0]; vNum.textContent = "(" + (cur + 1) + " of " + shots.length + ")";
+    const next = new Image(); next.src = src((cur + 1) % shots.length);   // load the next one ahead
+  };
+  const stopShow = () => { clearInterval(slides); slides = null; setBtn(vPlay, false, "Pause slideshow", "Start slideshow", "Slideshow"); };
+  const startShow = () => { clearInterval(slides); slides = setInterval(() => open(cur + 1), 4000); setBtn(vPlay, true, "Pause slideshow", "Start slideshow", "Slideshow"); };
   rail.addEventListener("click", e => {
     const a = e.target.closest("a"); if (!a || !viewer.showModal) return;
     e.preventDefault();
-    const img = a.querySelector("img"); vImg.src = a.href; vImg.alt = img ? img.alt : "";
+    open([...rail.querySelectorAll("a")].indexOf(a));
+    railPause(true);
     viewer.showModal();
   });
-  viewer.addEventListener("click", () => viewer.close());
-  viewer.addEventListener("close", () => vImg.removeAttribute("src"));
-  const step = d => { const w = rail.querySelector(".shot").offsetWidth + 20; rail.scrollBy({ left: d * w, behavior: "smooth" }); };
-  document.getElementById("prev").addEventListener("click", () => step(-1));
-  document.getElementById("next").addEventListener("click", () => step(1));
+  // A click on the picture or the dark background closes; the buttons do not.
+  viewer.addEventListener("click", e => { if (!e.target.closest(".v-bar")) viewer.close(); });
+  document.getElementById("vPrev").addEventListener("click", () => { open(cur - 1); if (slides) startShow(); });
+  document.getElementById("vNext").addEventListener("click", () => { open(cur + 1); if (slides) startShow(); });
+  vPlay.addEventListener("click", () => slides ? stopShow() : startShow());
+  viewer.addEventListener("keydown", e => {
+    if (e.key === "ArrowLeft") { e.preventDefault(); open(cur - 1); if (slides) startShow(); }
+    if (e.key === "ArrowRight") { e.preventDefault(); open(cur + 1); if (slides) startShow(); }
+  });
+  viewer.addEventListener("close", () => { stopShow(); vImg.removeAttribute("src"); railPause(false); });
+
+  // The strip moves on by itself every few seconds, unless the visitor paused it or asks for less motion.
+  const railPlay = document.getElementById("railPlay");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let railOn = !calm, held = false, tick = null;
+  const card = () => rail.querySelector(".shot").offsetWidth + 20;
+  const step = d => {
+    const atEnd = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4;
+    if (d > 0 && atEnd) rail.scrollTo({ left: 0, behavior: calm ? "auto" : "smooth" });
+    else if (d < 0 && rail.scrollLeft <= 4) rail.scrollTo({ left: rail.scrollWidth, behavior: calm ? "auto" : "smooth" });
+    else rail.scrollBy({ left: d * card(), behavior: calm ? "auto" : "smooth" });
+  };
+  const railRun = () => { clearInterval(tick); tick = railOn && !held ? setInterval(() => step(1), 5000) : null; };
+  function railPause(h) { held = h; railRun(); }
+  const railSet = on => { railOn = on; setBtn(railPlay, on, "Pause moving through screenshots", "Play: move through screenshots", "Play"); railRun(); };
+  railPlay.addEventListener("click", () => railSet(!railOn));
+  railSet(railOn);
+  // Hold still while the pointer is over the strip or a key is used in it.
+  rail.addEventListener("pointerenter", () => railPause(true));
+  rail.addEventListener("pointerleave", () => railPause(viewer.open));
+  rail.addEventListener("focusin", () => railPause(true));
+  rail.addEventListener("focusout", () => railPause(viewer.open));
+  document.addEventListener("visibilitychange", () => railPause(document.hidden || viewer.open));
+  document.getElementById("prev").addEventListener("click", () => { step(-1); railRun(); });
+  document.getElementById("next").addEventListener("click", () => { step(1); railRun(); });
   rail.addEventListener("keydown", e => { if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); } if (e.key === "ArrowRight") { e.preventDefault(); step(1); } });
 
 
